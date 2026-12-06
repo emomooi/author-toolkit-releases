@@ -11,7 +11,7 @@
 
 1. 点击右侧（或上方）的 **Releases** 标签。
 2. 找到最新版本（如 `v1.0.1`），在 `Assets` 下方点击下载 `.zip` 格式的压缩包。
-3. *(国内下载慢的话，请前往[gitee](https://gitee.com/emomooi/author-toolkit/releases/download/latest/author-toolkit.zip)获取备用下载链接)*。
+3. *(国内下载不稳定时，也可请前往[gitee](https://gitee.com/emomooi/author-toolkit/releases/download/latest/author-toolkit.zip)获取备用下载链接)*。
 
 ---
 
