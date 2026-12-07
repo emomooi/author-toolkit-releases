@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>网文作者助手 · 安装步骤</title>
+<title>网文作者助手</title>
 <style>
-  /* ===== 主题变量（主色 #12805a） ===== */
+  /* ===== 主题变量（主色 #2B7351） ===== */
   :root{
-    --moss:#12805a;
+    --moss:#2B7351;
     --moss-deep:#0D5C41;
     --moss-tint:#E6F3ED;
     --foreground:#2A2A24;
@@ -40,15 +40,22 @@
 
   /* ===== 下载区 ===== */
   .download{
-    margin-top:40px;display:grid;gap:16px;
+    margin-top:40px;
     border-top:1px solid var(--border);border-bottom:1px solid var(--border);
     padding:20px 0;
   }
-  .download-list{display:flex;flex-direction:column;gap:12px;}
+  .sec-title{
+    margin:0;
+    font-size:24px;font-weight:400;color:var(--moss);letter-spacing:0.02em;
+  }
+  .sec-rule{
+    width:40px;height:4px;border-radius:999px;background:var(--moss);margin:10px 0 18px;
+  }
+  .download-list{display:flex;flex-direction:column;gap:14px;}
   .dl-row{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px;row-gap:4px;}
   .dl-row a{
-    display:inline-flex;align-items:center;gap:4px;
-    font-size:14px;color:var(--foreground);text-decoration:underline;
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:17px;font-weight:700;color:var(--foreground);text-decoration:underline;
     text-decoration-color:rgba(18,128,90,.4);text-underline-offset:4px;
     transition:color .15s;
   }
@@ -58,7 +65,7 @@
   /* ===== 安装步骤 ===== */
   .steps{margin-top:48px;}
   .step{margin-top:48px;display:grid;gap:28px;border-top:1px solid var(--border);padding-top:40px;}
-  .step:first-child{margin-top:0;border-top:0;padding-top:0;}
+  .step:first-of-type{margin-top:0;border-top:0;padding-top:0;}
   .step-head{display:flex;align-items:baseline;gap:16px;}
   .step-num{font-size:46px;font-weight:900;line-height:1;letter-spacing:-0.02em;color:var(--moss);}
   .step h2{margin:0;font-size:18px;font-weight:600;letter-spacing:-0.01em;}
@@ -106,7 +113,6 @@
   @media (min-width:640px){
     .container{padding:64px 32px;}
     h1{font-size:36px;}
-    .download{grid-template-columns:64px 1fr;gap:24px;}
     .step{grid-template-columns:minmax(0,1fr) 340px;align-items:center;gap:48px;}
     .step-num{font-size:54px;}
   }
@@ -116,24 +122,25 @@
 <div class="container">
 
   <!-- 标题区 -->
-  <h1>网文作者助手 · 安装步骤</h1>
+  <h1>网文作者助手</h1>
   <div class="rule"></div>
-  <p class="lede">支持 Edge、Chrome 以及 QQ、360、夸克等 Chromium 内核浏览器。Edge 官方版会自动更新；离线包需要手动替换文件夹，适合 Chrome 浏览器。</p>
+  <p class="lede">支持 Edge、Chrome 以及 QQ、360、夸克等 Chromium 内核浏览器。</p>
 
   <!-- 下载区 -->
   <section class="download">
-    <p class="eyebrow">下载</p>
+    <h2 class="sec-title">下载</h2>
+    <div class="sec-rule"></div>
     <div class="download-list">
       <div class="dl-row">
         <a href="https://microsoftedge.microsoft.com/addons/detail/chfgebleelcbdnahedlmfbndcdbofkfh" target="_blank" rel="noreferrer">
-          Edge 加载项商店
+          Edge 官方扩展
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
         </a>
         <span class="note">推荐，安装后自动更新</span>
       </div>
       <div class="dl-row">
         <a href="https://gitee.com/emomooi/author-toolkit/releases/download/latest/author-toolkit.zip" target="_blank" rel="noreferrer">
-          下载离线安装包（.zip）
+          离线安装包（.zip）
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
         </a>
         <span class="note">适用于 Chrome 浏览器，需手动更新</span>
@@ -143,6 +150,8 @@
 
   <!-- 安装步骤（文案与图示参考 install.tsx / InstallDiagrams.tsx） -->
   <div class="steps">
+    <h2 class="sec-title">安装步骤</h2>
+    <div class="sec-rule"></div>
 
     <!-- 步骤 1：解压缩 -->
     <section class="step">
