@@ -45,11 +45,15 @@
   .install-block{margin-top:32px;}
   .install-label{display:block;font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",Menlo,monospace;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:0.18em;color:var(--moss-deep);}
   .install-rule{display:block;margin-top:8px;height:3px;width:20px;background:var(--moss-deep);}
-  .install-links{margin-top:12px;display:flex;align-items:center;column-gap:24px;padding-left:2em;}
+  .install-links{margin-top:12px;display:grid;grid-template-columns:1fr;gap:8px 16px;align-items:start;}
   .install-link{white-space:nowrap;font-size:18px;font-weight:700;color:var(--foreground);text-decoration:underline;text-decoration-color:rgba(42,42,36,.25);text-underline-offset:5px;transition:color .15s;}
   .install-link:hover{color:var(--moss-deep);text-decoration-color:var(--moss);}
   .install-group{display:flex;align-items:center;gap:10px;}
   .install-sep{height:14px;width:1px;background:var(--border);}
+  .install-col{display:flex;flex-direction:column;align-items:flex-start;gap:4px;}
+  .install-sub-note{font-size:12px;line-height:1.4;color:var(--muted);}
+  .install-offline{display:flex;flex-direction:column;align-items:flex-start;}
+  .install-sub-note{margin-top:4px;font-size:12px;line-height:1.2;color:var(--muted);}
   .link-guide{display:inline-flex;align-items:center;gap:2px;white-space:nowrap;font-size:12px;font-weight:500;color:var(--moss-deep);text-decoration:underline;text-decoration-color:rgba(43,115,81,.4);text-underline-offset:4px;transition:color .15s;}
   .link-guide:hover{color:var(--moss);text-decoration-color:var(--moss);}
   .i-arrow{width:14px;height:14px;}
@@ -130,7 +134,7 @@
     .hero{padding:64px 0;}
     .hero-title{font-size:2.6rem;}
     .install-label{font-size:15px;}
-    .install-links{column-gap:48px;}
+    .install-links{grid-template-columns:1fr 1fr;}
     .install-link{font-size:20px;}
     .link-guide{font-size:14px;}
     .features{grid-template-columns:1fr 1fr;}
@@ -162,15 +166,20 @@
       <div class="install-block">
         <span class="install-label">安装</span>
         <span class="install-rule" aria-hidden="true"></span>
-        <p class="browser-note">支持 Edge、Chrome 及 QQ / 360 / 夸克等 Chromium 内核浏览器。</p>
         <div class="install-links">
-          <a class="install-link" href="https://microsoftedge.microsoft.com/addons/detail/chfgebleelcbdnahedlmfbndcdbofkfh" target="_blank" rel="noopener noreferrer">Edge 扩展商店</a>
-          <div class="install-group">
-            <a class="install-link" href="https://gitee.com/emomooi/author-toolkit/releases/download/latest/author-toolkit.zip" target="_blank" rel="noopener noreferrer">离线安装包</a>
-            <span class="install-sep" aria-hidden="true"></span>
-            <a class="link-guide" href="install.html">安装教程
-              <svg class="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
+          <div class="install-col">
+            <a class="install-link" href="https://microsoftedge.microsoft.com/addons/detail/chfgebleelcbdnahedlmfbndcdbofkfh" target="_blank" rel="noopener noreferrer">Edge 官方扩展</a>
+            <span class="install-sub-note">支持 Edge 浏览器。</span>
+          </div>
+          <div class="install-col">
+            <div class="install-group">
+              <a class="install-link" href="https://gitee.com/emomooi/author-toolkit/releases/download/latest/author-toolkit.zip" target="_blank" rel="noopener noreferrer">离线安装包</a>
+              <span class="install-sep" aria-hidden="true"></span>
+              <a class="link-guide" href="install.html">安装教程
+                <svg class="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+            </div>
+            <span class="install-sub-note">支持Chrome浏览器</span>
           </div>
         </div>
       </div>
