@@ -72,17 +72,22 @@
   .after-list p:first-child{margin-top:0;}
   .dot{margin-top:8px;width:6px;height:6px;flex:none;border-radius:1px;background:rgba(18,128,90,.45);}
 
-  /* ===== 文档 / 反馈与更新 ===== */
-  .more{margin-top:40px;border-top:1px solid var(--border);padding-top:24px;}
-  .after .eyebrow, .more .eyebrow{font-size:13px;}
-  .link-list{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:12px;font-size:13px;}
-  .link-list a{
-    color:var(--foreground);text-decoration:underline;
-    text-decoration-color:rgba(18,128,90,.4);text-underline-offset:4px;transition:color .15s;
+  /* ===== 页脚信息栏（样式参考 results.css 的 .page-footer） ===== */
+  .after .eyebrow{font-size:13px;}
+  .page-footer{
+    display:flex;align-items:center;justify-content:space-between;
+    flex-wrap:wrap;gap:8px 16px;
+    margin-top:48px;border-top:1px solid var(--border);padding-top:20px;
+    color:var(--muted);font-size:12px;line-height:2;user-select:none;
   }
-  .link-list a:hover{color:var(--moss-deep);text-decoration-color:var(--moss);}
-
-  .footer{margin-top:48px;border-top:1px solid var(--border);padding-top:14px;font-size:12px;color:var(--muted);}
+  .page-footer a{color:var(--muted);text-decoration:none;cursor:pointer;transition:color .15s;}
+  .page-footer a:hover{color:var(--moss);text-decoration:underline;}
+  .page-footer .dot{margin:0 6px;opacity:.5;}
+  .page-footer .footer-sep{margin:0 10px;color:#D8DEE6;}
+  .footer-left,.footer-right{display:flex;align-items:center;flex-wrap:wrap;}
+  @media (max-width:640px){
+    .page-footer{flex-direction:column;align-items:flex-start;}
+  }
 
   /* ===== 内联 SVG 图示的描边/填充工具类 ===== */
   .diagram{width:100%;height:auto;display:block;}
@@ -303,30 +308,27 @@
       <p><span class="dot" aria-hidden="true"></span>在插件里打开会员中心，填入授权码即可解锁全部功能。授权码与浏览器账号无关，换设备需要重新激活。</p>
       <p><span class="dot" aria-hidden="true"></span>更新离线包前先备份数据，用新文件夹替换旧文件夹，再在扩展页点一次「重新加载」。</p>
       <p><span class="dot" aria-hidden="true"></span>Edge 商店版和离线包不要同时装，浏览器会判定为重复扩展；浏览器重启后插件变灰，回扩展页重新打开开关即可，数据不会丢。</p>
-      <p><span class="dot" aria-hidden="true"></span>安装或激活遇到问题时，可通过下方「反馈与更新」里的邮箱联系我们。</p>
+      <p><span class="dot" aria-hidden="true"></span>安装或激活遇到问题时，可通过页脚的邮箱联系我们。</p>
     </div>
   </section>
 
-  <!-- 文档（保留原链接） -->
-  <section class="more">
-    <p class="eyebrow">文档</p>
-    <div class="link-list">
-      <a href="privacy.html">隐私声明</a>
-      <a href="disclaimer.html">免责声明</a>
-      <a href="manual.html">使用手册</a>
-    </div>
-  </section>
-
-  <!-- 反馈与更新（保留原链接） -->
-  <section class="more">
-    <p class="eyebrow">反馈与更新</p>
-    <div class="link-list">
+  <!-- 页脚信息栏：左侧 © emomooi + 邮箱，右侧文档与更新入口 -->
+  <footer class="page-footer">
+    <div class="footer-left">
+      <a href="https://github.com/emomooi" target="_blank" rel="noreferrer">© 2026 emomooi</a>
+      <span class="dot">·</span>
       <a href="mailto:novelhelper@163.com">novelhelper@163.com</a>
+    </div>
+    <div class="footer-right">
+      <a href="privacy.html">隐私声明</a>
+      <span class="dot">·</span>
+      <a href="disclaimer.html">免责声明</a>
+      <span class="dot">·</span>
+      <a href="manual.html">使用手册</a>
+      <span class="footer-sep">|</span>
       <a href="https://github.com/emomooi/author-toolkit-releases/releases" target="_blank" rel="noreferrer">更新日志 / 历史版本</a>
     </div>
-  </section>
-
-  <div class="footer">© 2026 emomooi</div>
+  </footer>
 
 </div>
 </body>
