@@ -3,53 +3,331 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>网文维权助手</title>
+<title>网文作者助手 · 安装步骤</title>
 <style>
-  body { font-family: "Microsoft YaHei", sans-serif; max-width: 680px; margin: 48px auto; padding: 0 20px; color: #2F3542; line-height: 1.8; }
-  h1 { color: #2A9D8F; margin-bottom: 6px; }
-  h2 { font-size: 16px; color: #2F3542; margin: 28px 0 10px; }
-  a { color: #2A9D8F; }
-  ul { padding-left: 20px; }
-  li { margin-bottom: 8px; }
-  .sub { color: #666; font-size: 14px; }
-  .box { background: #F5F7FA; border-radius: 8px; padding: 14px 16px; font-size: 13px; color: #555; }
-  .box b { color: #2F3542; }
-  code { background: #ECEFF1; border-radius: 3px; padding: 1px 4px; font-family: Consolas, monospace; font-size: 12px; }
-  .footer { margin-top: 40px; color: #888; font-size: 13px; border-top: 1px solid #E8EBEE; padding-top: 14px; }
-  .warn { color: #E67E22; font-size: 13px; }
+  /* ===== 主题变量（主色 #12805a） ===== */
+  :root{
+    --moss:#12805a;
+    --moss-deep:#0D5C41;
+    --moss-tint:#E6F3ED;
+    --foreground:#2A2A24;
+    --muted:#6B6B62;
+    --border:#E3E3D9;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:#fff;
+    color:var(--foreground);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+    line-height:1.6;
+  }
+
+  /* ===== 版心 ===== */
+  .container{max-width:768px;margin:0 auto;padding:48px 20px;}
+
+  /* ===== 标题区 ===== */
+  h1{margin:8px 0 0;font-size:30px;font-weight:600;line-height:1.15;letter-spacing:-0.01em;}
+  .rule{height:4px;width:56px;border-radius:999px;background:var(--moss);margin-top:8px;}
+  .lede{margin:20px 0 0;max-width:576px;font-size:13px;line-height:28px;color:var(--muted);}
+
+  /* ===== 小节标签（下载 / 安装之后 / 文档 / 反馈） ===== */
+  .eyebrow{
+    margin:0;
+    font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+    font-size:11px;text-transform:uppercase;letter-spacing:0.18em;color:var(--moss);
+  }
+
+  /* ===== 下载区 ===== */
+  .download{
+    margin-top:40px;display:grid;gap:16px;
+    border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+    padding:20px 0;
+  }
+  .download-list{display:flex;flex-direction:column;gap:12px;}
+  .dl-row{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px;row-gap:4px;}
+  .dl-row a{
+    display:inline-flex;align-items:center;gap:4px;
+    font-size:14px;color:var(--foreground);text-decoration:underline;
+    text-decoration-color:rgba(18,128,90,.4);text-underline-offset:4px;
+    transition:color .15s;
+  }
+  .dl-row a:hover{color:var(--moss-deep);text-decoration-color:var(--moss);}
+  .dl-row .note{font-size:11px;color:var(--muted);}
+
+  /* ===== 安装步骤 ===== */
+  .steps{margin-top:48px;}
+  .step{margin-top:48px;display:grid;gap:28px;border-top:1px solid var(--border);padding-top:40px;}
+  .step:first-child{margin-top:0;border-top:0;padding-top:0;}
+  .step-head{display:flex;align-items:baseline;gap:16px;}
+  .step-num{font-size:46px;font-weight:900;line-height:1;letter-spacing:-0.02em;color:var(--moss);}
+  .step h2{margin:0;font-size:18px;font-weight:600;letter-spacing:-0.01em;}
+  .step p{margin:12px 0 0;font-size:13px;line-height:24px;color:var(--muted);}
+  .step-art{width:100%;}
+
+  /* ===== 安装之后提示 ===== */
+  .after{margin-top:56px;border-top:1px solid var(--border);padding-top:24px;}
+  .after-list{margin-top:12px;font-size:12px;line-height:24px;color:var(--muted);}
+  .after-list p{display:flex;gap:8px;margin:8px 0 0;}
+  .after-list p:first-child{margin-top:0;}
+  .dot{margin-top:8px;width:6px;height:6px;flex:none;border-radius:1px;background:rgba(18,128,90,.45);}
+
+  /* ===== 文档 / 反馈与更新 ===== */
+  .more{margin-top:40px;border-top:1px solid var(--border);padding-top:24px;}
+  .after .eyebrow, .more .eyebrow{font-size:13px;}
+  .link-list{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:12px;font-size:13px;}
+  .link-list a{
+    color:var(--foreground);text-decoration:underline;
+    text-decoration-color:rgba(18,128,90,.4);text-underline-offset:4px;transition:color .15s;
+  }
+  .link-list a:hover{color:var(--moss-deep);text-decoration-color:var(--moss);}
+
+  .footer{margin-top:48px;border-top:1px solid var(--border);padding-top:14px;font-size:12px;color:var(--muted);}
+
+  /* ===== 内联 SVG 图示的描边/填充工具类 ===== */
+  .diagram{width:100%;height:auto;display:block;}
+  .d-border{color:var(--border);}
+  .d-muted{color:var(--muted);}
+  .d-moss{color:var(--moss);}
+  .d-frame{fill:none;stroke:currentColor;}
+  .d-fill-moss{fill:var(--moss);}
+  .d-fill-white{fill:#fff;}
+  .d-fill-tint{fill:var(--moss-tint);}
+  .d-stroke-border{stroke:var(--border);}
+  .d-fill-current{fill:currentColor;}
+  .d-mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;}
+
+  /* ===== 大屏适配 ===== */
+  @media (min-width:640px){
+    .container{padding:64px 32px;}
+    h1{font-size:36px;}
+    .download{grid-template-columns:64px 1fr;gap:24px;}
+    .step{grid-template-columns:minmax(0,1fr) 340px;align-items:center;gap:48px;}
+    .step-num{font-size:54px;}
+  }
 </style>
 </head>
 <body>
-  <h1>网文维权助手</h1>
-  <p class="sub">帮网文作者搜索盗版链接、一键投诉的浏览器扩展。当前版本 v1.1.5。</p>
+<div class="container">
 
-  <h2>安装</h2>
-  <ul>
-    <li><b>Edge 用户</b>：<a href="https://microsoftedge.microsoft.com/addons/detail/%E7%BD%91%E6%96%87%E7%BB%B4%E6%9D%83%E5%8A%A9%E6%89%8B/chfgebleelcbdnahedlmfbndcdbofkfh" target="_blank">Edge 商店安装</a>（推荐）</li>
-    <li><b>Chrome 用户</b>：<a href="https://gitee.com/emomooi/author-toolkit/releases/download/latest/author-toolkit.zip">下载离线包</a>，解压后用「加载已解压的扩展程序」安装</li>
-  </ul>
-  <div class="box">
-    <b>Chrome 离线包安装步骤</b><br>
-    1. 下载 <code>.zip</code> 并解压到固定文件夹<br>
-    2. 打开 <code>chrome://extensions/</code>（Edge 为 <code>edge://extensions/</code>）<br>
-    3. 开启右上角「开发者模式」<br>
-    4. 点「加载已解压的扩展程序」，选择解压后的文件夹
+  <!-- 标题区 -->
+  <h1>网文作者助手 · 安装步骤</h1>
+  <div class="rule"></div>
+  <p class="lede">支持 Edge、Chrome 以及 QQ、360、夸克等 Chromium 内核浏览器。Edge 官方版会自动更新；离线包需要手动替换文件夹，适合 Chrome 浏览器。</p>
+
+  <!-- 下载区 -->
+  <section class="download">
+    <p class="eyebrow">下载</p>
+    <div class="download-list">
+      <div class="dl-row">
+        <a href="https://microsoftedge.microsoft.com/addons/detail/chfgebleelcbdnahedlmfbndcdbofkfh" target="_blank" rel="noreferrer">
+          Edge 加载项商店
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+        <span class="note">推荐，安装后自动更新</span>
+      </div>
+      <div class="dl-row">
+        <a href="https://gitee.com/emomooi/author-toolkit/releases/download/latest/author-toolkit.zip" target="_blank" rel="noreferrer">
+          下载离线安装包（.zip）
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+        <span class="note">适用于 Chrome 浏览器，需手动更新</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 安装步骤（文案与图示参考 install.tsx / InstallDiagrams.tsx） -->
+  <div class="steps">
+
+    <!-- 步骤 1：解压缩 -->
+    <section class="step">
+      <div class="step-text">
+        <div class="step-head">
+          <span class="step-num">01</span>
+          <h2>解压缩</h2>
+        </div>
+        <p>把下载的 zip 安装包解压到一个固定位置，例如 D:\author-toolkit。后续更新直接覆盖这个文件夹。</p>
+      </div>
+      <div class="step-art">
+        <svg class="diagram" viewBox="0 0 360 190" role="img" aria-label="解压缩下载的安装包">
+          <g class="d-border">
+            <rect x="18" y="34" width="92" height="120" rx="3" class="d-frame"/>
+            <path d="M92 34v20h18" class="d-frame"/>
+          </g>
+          <g class="d-muted">
+            <path d="M38 78h52M38 92h52M38 106h34" class="d-frame" stroke-width="1.2"/>
+          </g>
+          <text x="18" y="172" class="d-fill-moss d-mono" font-size="13">author-toolkit.zip</text>
+          <g class="d-moss">
+            <path d="M126 94h42" class="d-frame" stroke-width="1.4"/>
+            <path d="M162 89l7 5-7 5" class="d-frame" stroke-width="1.4"/>
+          </g>
+          <g class="d-border">
+            <path d="M198 70h44l10 12h90v78H198z" class="d-frame"/>
+            <path d="M198 82h144" class="d-frame" stroke-width="1"/>
+          </g>
+          <g class="d-muted">
+            <path d="M214 104h74M214 118h96M214 132h58" class="d-frame" stroke-width="1.2"/>
+          </g>
+          <text x="198" y="60" class="d-fill-moss d-mono" font-size="14">author-toolkit</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 步骤 2：进入扩展管理 -->
+    <section class="step">
+      <div class="step-text">
+        <div class="step-head">
+          <span class="step-num">02</span>
+          <h2>进入扩展管理</h2>
+        </div>
+        <p>打开 Chrome 浏览器，点右上角的扩展菜单（拼图图标），选择「管理扩展程序」。或是在地址栏输入 chrome://extensions，按回车，进入扩展管理页。</p>
+      </div>
+      <div class="step-art">
+        <svg class="diagram" viewBox="0 0 360 190" role="img" aria-label="从浏览器扩展菜单进入管理扩展程序">
+          <g class="d-border">
+            <rect x="16" y="18" width="328" height="154" rx="4" class="d-frame"/>
+            <path d="M16 46h328" class="d-frame"/>
+            <circle cx="34" cy="32" r="2.4" class="d-fill-current"/>
+            <circle cx="44" cy="32" r="2.4" class="d-fill-current"/>
+            <circle cx="54" cy="32" r="2.4" class="d-fill-current"/>
+            <rect x="64" y="21" width="232" height="18" rx="2" class="d-frame" stroke-width="1"/>
+            <text x="72" y="34" class="d-mono" font-size="13" fill="#6B6B62">chrome://extensions</text>
+          </g>
+          <g class="d-moss">
+            <path transform="translate(313 32) scale(0.78) translate(-313 -32)" d="M306 24H311C311 19 319 19 319 24H324V29C319 29 319 35 324 35V40H319C319 45 311 45 311 40H306V35C301 35 301 29 306 29Z" class="d-frame" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g>
+            <rect x="190" y="54" width="138" height="104" rx="3" class="d-fill-white d-stroke-border"/>
+            <rect x="190" y="54" width="138" height="30" class="d-fill-tint"/>
+            <text x="204" y="75" class="d-fill-moss" font-size="14">管理扩展程序</text>
+            <text x="204" y="107" font-size="14" fill="#6B6B62">访问扩展程序网站</text>
+            <text x="204" y="137" font-size="14" fill="#6B6B62">键盘快捷键</text>
+            <path d="M190 84h138M190 116h138" class="d-stroke-border" stroke-width="0.8"/>
+          </g>
+          <g class="d-moss">
+            <path d="M310 78l6 16-5-2-4 6-3-2 4-6-5-1z" class="d-fill-current"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 步骤 3：打开开发者模式 -->
+    <section class="step">
+      <div class="step-text">
+        <div class="step-head">
+          <span class="step-num">03</span>
+          <h2>打开开发者模式</h2>
+        </div>
+        <p>在扩展页右上角打开「开发者模式」（部分浏览器位于左下角）。开启后，页面顶部会出现「加载本地扩展」的入口。</p>
+      </div>
+      <div class="step-art">
+        <svg class="diagram" viewBox="0 0 360 190" role="img" aria-label="在扩展页右上角打开开发者模式">
+          <g class="d-border">
+            <rect x="16" y="18" width="328" height="154" rx="4" class="d-frame"/>
+            <path d="M16 46h328" class="d-frame"/>
+            <text x="32" y="36" font-size="14" fill="#6B6B62">扩展程序</text>
+          </g>
+          <g>
+            <rect x="196" y="24" width="132" height="18" rx="9" class="d-fill-moss"/>
+            <circle cx="318" cy="33" r="6" class="d-fill-white"/>
+            <text x="206" y="37" fill="#fff" font-size="12">开发者模式</text>
+          </g>
+          <g class="d-moss">
+            <path d="M265 52v18" class="d-frame" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <path d="M260 66l5 6 5-6" class="d-frame" stroke-width="1.2"/>
+          </g>
+          <g class="d-border">
+            <rect x="32" y="72" width="86" height="70" rx="3" class="d-frame" stroke-width="1"/>
+            <rect x="130" y="72" width="86" height="70" rx="3" class="d-frame" stroke-width="1"/>
+            <rect x="228" y="72" width="94" height="28" rx="2" class="d-frame" stroke-width="1"/>
+          </g>
+          <g class="d-muted">
+            <path d="M44 92h58M44 104h42M44 116h50" class="d-frame" stroke-width="1.1"/>
+            <path d="M142 92h58M142 104h34" class="d-frame" stroke-width="1.1"/>
+          </g>
+          <text x="232" y="90" class="d-fill-moss" font-size="12">加载已解压扩展</text>
+          <text x="32" y="160" font-size="13" fill="#6B6B62">开启后才会出现本地加载入口</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 步骤 4：加载已解压的文件夹 -->
+    <section class="step">
+      <div class="step-text">
+        <div class="step-head">
+          <span class="step-num">04</span>
+          <h2>加载已解压的文件夹</h2>
+        </div>
+        <p>点「加载已解压的扩展程序」，选中第 1 步解压出来的文件夹，然后点击「选择文件夹」，扩展程序页面内出现「网文作者助手」即为安装成功。</p>
+      </div>
+      <div class="step-art">
+        <svg class="diagram" viewBox="0 0 360 190" role="img" aria-label="加载已解压的扩展程序文件夹">
+          <g class="d-border">
+            <rect x="16" y="18" width="328" height="154" rx="4" class="d-frame"/>
+            <path d="M16 46h328" class="d-frame"/>
+            <text x="32" y="36" font-size="14" fill="#6B6B62">扩展程序</text>
+          </g>
+          <g class="d-moss">
+            <rect x="32" y="60" width="168" height="28" rx="2" class="d-fill-moss"/>
+            <text x="46" y="79" fill="#fff" font-size="14">加载已解压的扩展程序</text>
+          </g>
+          <g class="d-border">
+            <rect x="208" y="60" width="100" height="28" rx="2" class="d-frame"/>
+          </g>
+          <text x="222" y="79" font-size="14" fill="#6B6B62">打包扩展程序</text>
+          <g class="d-border">
+            <rect x="48" y="96" width="264" height="68" rx="3" class="d-frame"/>
+            <path d="M48 124h264" class="d-frame" stroke-width="0.8"/>
+          </g>
+          <text x="60" y="116" font-size="14" fill="#6B6B62">选择扩展程序文件夹</text>
+          <g class="d-moss">
+            <path d="M72 134h24v16H72z" class="d-frame" stroke-width="1.3"/>
+            <path d="M72 138h11l4 4h9" class="d-frame" stroke-width="1.3"/>
+          </g>
+          <text x="108" y="148" class="d-fill-moss" font-size="14">author-toolkit</text>
+          <g class="d-border">
+            <rect x="216" y="132" width="76" height="22" rx="2" class="d-frame"/>
+          </g>
+          <text x="224" y="148" font-size="12" fill="#6B6B62">选择文件夹</text>
+        </svg>
+      </div>
+    </section>
+
   </div>
-  <p class="warn">Edge 商店版和离线包不要同时装，浏览器会判定为重复扩展；浏览器重启后插件变灰，回扩展页重新打开开关即可，数据不会丢。</p>
 
-  <h2>文档</h2>
-  <ul>
-    <li><a href="privacy.html">隐私声明</a></li>
-    <li><a href="disclaimer.html">免责声明</a></li>
-    <li><a href="manual.html">使用手册</a></li>
-  </ul>
+  <!-- 安装之后提示 -->
+  <section class="after">
+    <p class="eyebrow">安装之后</p>
+    <div class="after-list">
+      <p><span class="dot" aria-hidden="true"></span>在插件里打开会员中心，填入授权码即可解锁全部功能。授权码与浏览器账号无关，换设备需要重新激活。</p>
+      <p><span class="dot" aria-hidden="true"></span>更新离线包前先备份数据，用新文件夹替换旧文件夹，再在扩展页点一次「重新加载」。</p>
+      <p><span class="dot" aria-hidden="true"></span>Edge 商店版和离线包不要同时装，浏览器会判定为重复扩展；浏览器重启后插件变灰，回扩展页重新打开开关即可，数据不会丢。</p>
+      <p><span class="dot" aria-hidden="true"></span>安装或激活遇到问题时，可通过下方「反馈与更新」里的邮箱联系我们。</p>
+    </div>
+  </section>
 
-  <h2>反馈与更新</h2>
-  <ul>
-    <li>邮箱：<a href="mailto:novelhelper@163.com">novelhelper@163.com</a></li>
-    <li><a href="https://github.com/emomooi/author-toolkit-releases/releases" target="_blank">更新日志 / 历史版本</a></li>
-  </ul>
+  <!-- 文档（保留原链接） -->
+  <section class="more">
+    <p class="eyebrow">文档</p>
+    <div class="link-list">
+      <a href="privacy.html">隐私声明</a>
+      <a href="disclaimer.html">免责声明</a>
+      <a href="manual.html">使用手册</a>
+    </div>
+  </section>
+
+  <!-- 反馈与更新（保留原链接） -->
+  <section class="more">
+    <p class="eyebrow">反馈与更新</p>
+    <div class="link-list">
+      <a href="mailto:novelhelper@163.com">novelhelper@163.com</a>
+      <a href="https://github.com/emomooi/author-toolkit-releases/releases" target="_blank" rel="noreferrer">更新日志 / 历史版本</a>
+    </div>
+  </section>
 
   <div class="footer">© 2026 emomooi</div>
+
+</div>
 </body>
 </html>
