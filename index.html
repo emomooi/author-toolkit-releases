@@ -4,341 +4,375 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>网文作者助手</title>
+<link rel="icon" type="image/png" href="icon.png">
 <style>
-  /* ===== 主题变量（主色 #2B7351） ===== */
   :root{
     --moss:#2B7351;
     --moss-deep:#0D5C41;
     --moss-tint:#E6F3ED;
+    --moss-soft:#C9E3D6;
     --foreground:#2A2A24;
     --muted:#6B6B62;
     --border:#E3E3D9;
+    --card:#FAFAF7;
   }
   *{box-sizing:border-box;}
   body{
-    margin:0;
-    background:#fff;
-    color:var(--foreground);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
-    line-height:1.6;
+    margin:0;background:#fff;color:var(--foreground);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:16px;line-height:1.5;
+    -webkit-font-smoothing:antialiased;
   }
+  a{color:inherit;text-decoration:none;}
+  .mono{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",Menlo,monospace;}
 
-  /* ===== 版心 ===== */
-  .container{max-width:768px;margin:0 auto;padding:48px 20px;}
+  /* ===== 顶部栏 ===== */
+  .site-header{border-bottom:1px solid var(--border);}
+  .site-header-inner{max-width:1024px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:16px 20px;}
+  .brand-logo{width:24px;height:24px;flex:none;}
+  .brand-name{font-size:14px;font-weight:600;}
+  .badge-beta{margin-left:4px;border:1px solid var(--border);border-radius:4px;padding:2px 6px;font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",Menlo,monospace;font-size:10px;color:var(--muted);}
 
-  /* ===== 标题区 ===== */
-  h1{margin:8px 0 0;font-size:30px;font-weight:600;line-height:1.15;letter-spacing:-0.01em;}
-  .rule{height:4px;width:56px;border-radius:999px;background:var(--moss);margin-top:8px;}
-  .lede{margin:20px 0 0;max-width:576px;font-size:13px;line-height:28px;color:var(--muted);}
+  /* ===== 主体 ===== */
+  .main{max-width:1024px;margin:0 auto;padding:0 20px;}
 
-  /* ===== 小节标签（下载 / 安装之后 / 文档 / 反馈） ===== */
-  .eyebrow{
-    margin:0;
-    font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
-    font-size:11px;text-transform:uppercase;letter-spacing:0.18em;color:var(--moss);
-  }
+  /* ===== 主视觉两栏 ===== */
+  .hero{display:grid;gap:40px;padding:48px 0;}
+  .hero-title{margin:0;font-size:30px;font-weight:700;line-height:1.25;letter-spacing:-0.025em;color:var(--moss-deep);}
+  .hero-lede{margin:12px 0 0;max-width:512px;font-size:16px;line-height:28px;color:var(--muted);}
 
-  /* ===== 下载区 ===== */
-  .download{
-    margin-top:40px;
-    border-top:1px solid var(--border);border-bottom:1px solid var(--border);
-    padding:20px 0;
-  }
-  .sec-title{
-    margin:0;
-    font-size:24px;font-weight:400;color:var(--moss);letter-spacing:0.02em;
-  }
-  .sec-rule{
-    width:40px;height:4px;border-radius:999px;background:var(--moss);margin:10px 0 18px;
-  }
-  .download-list{display:flex;flex-direction:column;gap:14px;}
-  .dl-row{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px;row-gap:4px;}
-  .dl-row a{
-    display:inline-flex;align-items:center;gap:6px;
-    font-size:17px;font-weight:700;color:var(--foreground);text-decoration:underline;
-    text-decoration-color:rgba(18,128,90,.4);text-underline-offset:4px;
-    transition:color .15s;
-  }
-  .dl-row a:hover{color:var(--moss-deep);text-decoration-color:var(--moss);}
-  .dl-row .note{font-size:11px;color:var(--muted);}
+  /* ===== 安装区 ===== */
+  .install-block{margin-top:32px;}
+  .install-label{display:block;font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",Menlo,monospace;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:0.18em;color:var(--moss-deep);}
+  .install-rule{display:block;margin-top:8px;height:3px;width:20px;background:var(--moss-deep);}
+  .install-links{margin-top:12px;display:flex;align-items:center;column-gap:24px;padding-left:2em;}
+  .install-link{white-space:nowrap;font-size:14px;font-weight:700;color:var(--foreground);text-decoration:underline;text-decoration-color:rgba(42,42,36,.25);text-underline-offset:5px;transition:color .15s;}
+  .install-link:hover{color:var(--moss-deep);text-decoration-color:var(--moss);}
+  .install-group{display:flex;align-items:center;gap:10px;}
+  .install-sep{height:14px;width:1px;background:var(--border);}
+  .link-guide{display:inline-flex;align-items:center;gap:2px;white-space:nowrap;font-size:12px;font-weight:500;color:var(--moss-deep);text-decoration:underline;text-decoration-color:rgba(43,115,81,.4);text-underline-offset:4px;transition:color .15s;}
+  .link-guide:hover{color:var(--moss);text-decoration-color:var(--moss);}
+  .i-arrow{width:14px;height:14px;}
+  .browser-note{margin:12px 0 0;font-size:12px;color:var(--muted);}
 
-  /* ===== 安装步骤 ===== */
-  .steps{margin-top:48px;}
-  .step{margin-top:48px;display:grid;gap:28px;border-top:1px solid var(--border);padding-top:40px;}
-  .step:first-of-type{margin-top:0;border-top:0;padding-top:0;}
-  .step-head{display:flex;align-items:baseline;gap:16px;}
-  .step-num{font-size:46px;font-weight:900;line-height:1;letter-spacing:-0.02em;color:var(--moss);}
-  .step h2{margin:0;font-size:18px;font-weight:600;letter-spacing:-0.01em;}
-  .step p{margin:12px 0 0;font-size:13px;line-height:24px;color:var(--muted);}
-  .step-art{width:100%;}
+  /* ===== 功能卡片 ===== */
+  .features{margin-top:40px;display:grid;gap:12px;}
+  .feature-card{border:1px solid #EAF3ED;background:#F4F8F6;border-radius:6px;padding:14px 16px;}
+  .feature-title{margin:0;font-size:14px;font-weight:600;color:var(--moss-deep);}
+  .feature-text{margin:4px 0 0;font-size:14px;line-height:24px;color:var(--muted);}
 
-  /* ===== 安装之后提示 ===== */
-  .after{margin-top:56px;border-top:1px solid var(--border);padding-top:24px;}
-  .after-list{margin-top:12px;font-size:12px;line-height:24px;color:var(--muted);}
-  .after-list p{display:flex;gap:8px;margin:8px 0 0;}
-  .after-list p:first-child{margin-top:0;}
-  .dot{margin-top:8px;width:6px;height:6px;flex:none;border-radius:1px;background:rgba(18,128,90,.45);}
+  /* ===== 授权卡片 ===== */
+  .license-card{border:1px solid var(--border);background:var(--card);border-radius:6px;}
+  .license-head{border-bottom:1px solid var(--border);padding:16px 20px;}
+  .license-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;}
+  .license-title{margin:0;font-size:14px;font-weight:600;color:var(--moss-deep);}
+  .license-tag{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",Menlo,monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.16em;color:var(--muted);}
+  .price-row{margin-top:12px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;}
+  .price-amount{font-size:30px;font-weight:600;letter-spacing:-0.025em;color:var(--moss);}
+  .price-unit{font-size:14px;color:var(--muted);}
+  .license-note{margin:8px 0 0;font-size:12px;line-height:1.625;color:var(--muted);}
+  .license-dl{margin:0;font-size:12px;}
+  .license-dl-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;border-top:1px solid var(--border);}
+  .license-dl-row:first-child{border-top:0;}
+  .license-dl-row dt{color:var(--muted);}
+  .license-dl-row dd{margin:0;}
+  .license-cta-wrap{padding:16px 20px;}
+  .cta-box{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;border-radius:4px;background:var(--moss);padding:10px 12px;text-align:center;font-size:13px;font-weight:600;line-height:20px;color:#fff;}
+  .cta-steps{margin:16px 0 0;padding:0;list-style:none;font-size:12px;line-height:20px;color:var(--muted);}
+  .cta-steps li{margin-top:6px;}
+  .cta-steps li:first-child{margin-top:0;}
 
-  /* ===== 页脚信息栏（样式参考 results.css 的 .page-footer） ===== */
-  .after .eyebrow{font-size:13px;}
-  .page-footer{
-    display:flex;align-items:center;justify-content:space-between;
-    flex-wrap:wrap;gap:8px 16px;
-    margin-top:48px;border-top:1px solid var(--border);padding-top:20px;
-    color:var(--muted);font-size:12px;line-height:2;user-select:none;
-  }
-  .page-footer a{color:var(--muted);text-decoration:none;cursor:pointer;transition:color .15s;}
-  .page-footer a:hover{color:var(--moss);text-decoration:underline;}
-  .page-footer .dot{margin:0 6px;opacity:.5;}
-  .page-footer .footer-sep{margin:0 10px;color:#D8DEE6;}
-  .footer-left,.footer-right{display:flex;align-items:center;flex-wrap:wrap;}
-  @media (max-width:640px){
-    .page-footer{flex-direction:column;align-items:flex-start;}
-  }
+  /* ===== 常见问题 ===== */
+  .faq{border-top:1px solid var(--border);padding:40px 0;}
+  .faq-title{margin:0;font-size:14px;font-weight:600;color:var(--moss-deep);}
+  .faq-list{margin-top:16px;}
+  .faq-item{border-top:1px solid var(--border);padding:14px 0;}
+  .faq-item:first-child{border-top:0;}
+  .faq-q{display:flex;cursor:pointer;list-style:none;align-items:center;justify-content:space-between;gap:16px;font-size:14px;}
+  .faq-q::-webkit-details-marker{display:none;}
+  .faq-plus{color:var(--muted);transition:transform .2s;}
+  .faq-item[open] .faq-plus{transform:rotate(45deg);}
+  .faq-a{margin:8px 0 0;font-size:14px;line-height:24px;color:var(--muted);}
 
-  /* ===== 内联 SVG 图示的描边/填充工具类 ===== */
-  .diagram{width:100%;height:auto;display:block;}
-  .d-border{color:var(--border);}
-  .d-muted{color:var(--muted);}
-  .d-moss{color:var(--moss);}
-  .d-frame{fill:none;stroke:currentColor;}
-  .d-fill-moss{fill:var(--moss);}
-  .d-fill-white{fill:#fff;}
-  .d-fill-tint{fill:var(--moss-tint);}
-  .d-stroke-border{stroke:var(--border);}
-  .d-fill-current{fill:currentColor;}
-  .d-mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;}
+  /* ===== 底部两条说明 ===== */
+  .assurance{display:grid;gap:16px;border-top:1px solid var(--border);padding:40px 0;}
+  .assurance-item{display:flex;gap:12px;}
+  .assurance-icon{width:16px;height:16px;flex:none;margin-top:2px;color:var(--moss);}
+  .assurance-text{margin:0;font-size:14px;line-height:24px;color:var(--muted);}
+
+  /* ===== 页脚 ===== */
+  .site-footer{border-top:1px solid var(--border);}
+  .footer-inner{max-width:1024px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:4px;padding:24px 20px;font-size:12px;color:var(--muted);}
+  .footer-link:hover{color:var(--foreground);}
+  .footer-muted{cursor:default;opacity:.6;}
+  .footer-btn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;}
+  .footer-btn:hover{color:var(--foreground);}
+
+  /* ===== 联系我们弹窗 ===== */
+  .contact-dialog{border:0;padding:0;border-radius:8px;max-width:384px;width:calc(100% - 32px);background:#fff;color:var(--foreground);box-shadow:0 10px 40px rgba(0,0,0,.18);}
+  .contact-dialog::backdrop{background:rgba(0,0,0,.45);}
+  .dialog-body{padding:20px;}
+  .dialog-title{margin:0;font-size:16px;font-weight:600;}
+  .dialog-text{margin:8px 0 0;font-size:14px;color:var(--muted);}
+  .contact-row{margin-top:12px;display:flex;align-items:center;gap:6px;}
+  .contact-email{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",Menlo,monospace;font-size:14px;font-weight:700;color:var(--moss-deep);}
+  .copy-btn{border:0;background:none;padding:4px;border-radius:4px;color:var(--muted);cursor:pointer;line-height:0;}
+  .copy-btn:hover{color:var(--moss-deep);}
+  .copy-btn svg{width:16px;height:16px;}
+  .dialog-footer{margin-top:16px;display:flex;justify-content:flex-end;}
+  .btn-outline{border:1px solid var(--border);background:#fff;border-radius:4px;padding:8px 16px;font:inherit;font-size:14px;font-weight:500;color:var(--foreground);cursor:pointer;}
+  .btn-outline:hover{background:var(--moss-tint);}
 
   /* ===== 大屏适配 ===== */
   @media (min-width:640px){
-    .container{padding:64px 32px;}
-    h1{font-size:36px;}
-    .step{grid-template-columns:minmax(0,1fr) 340px;align-items:center;gap:48px;}
-    .step-num{font-size:54px;}
+    .site-header-inner{padding-left:32px;padding-right:32px;}
+    .main{padding-left:32px;padding-right:32px;}
+    .hero{padding:64px 0;}
+    .hero-title{font-size:2.6rem;}
+    .install-label{font-size:15px;}
+    .install-links{column-gap:48px;}
+    .install-link{font-size:16px;}
+    .link-guide{font-size:14px;}
+    .features{grid-template-columns:1fr 1fr;}
+    .assurance{grid-template-columns:1fr 1fr;}
+    .footer-inner{padding-left:32px;padding-right:32px;}
+  }
+  @media (min-width:900px){
+    .hero{grid-template-columns:minmax(0,1.15fr) minmax(300px,360px);column-gap:48px;}
+    .hero-right{position:sticky;top:32px;align-self:start;margin-top:24px;}
   }
 </style>
 </head>
 <body>
-<div class="container">
 
-  <!-- 标题区 -->
-  <h1>网文作者助手</h1>
-  <div class="rule"></div>
-  <p class="lede">支持 Edge、Chrome 以及 QQ、360、夸克等 Chromium 内核浏览器。</p>
-
-  <!-- 下载区 -->
-  <section class="download">
-    <h2 class="sec-title">下载</h2>
-    <div class="sec-rule"></div>
-    <div class="download-list">
-      <div class="dl-row">
-        <a href="https://microsoftedge.microsoft.com/addons/detail/chfgebleelcbdnahedlmfbndcdbofkfh" target="_blank" rel="noreferrer">
-          Edge 官方扩展
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-        </a>
-        <span class="note">推荐，安装后自动更新</span>
-      </div>
-      <div class="dl-row">
-        <a href="https://gitee.com/emomooi/author-toolkit/releases/download/latest/author-toolkit.zip" target="_blank" rel="noreferrer">
-          离线安装包（.zip）
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-        </a>
-        <span class="note">适用于 Chrome 浏览器，需手动更新</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- 安装步骤（文案与图示参考 install.tsx / InstallDiagrams.tsx） -->
-  <div class="steps">
-    <h2 class="sec-title">安装步骤</h2>
-    <div class="sec-rule"></div>
-
-    <!-- 步骤 1：解压缩 -->
-    <section class="step">
-      <div class="step-text">
-        <div class="step-head">
-          <span class="step-num">01</span>
-          <h2>解压缩</h2>
-        </div>
-        <p>把下载的 zip 安装包解压到一个固定位置，例如 D:\author-toolkit。后续更新直接覆盖这个文件夹。</p>
-      </div>
-      <div class="step-art">
-        <svg class="diagram" viewBox="0 0 360 190" role="img" aria-label="解压缩下载的安装包">
-          <g class="d-border">
-            <rect x="18" y="34" width="92" height="120" rx="3" class="d-frame"/>
-            <path d="M92 34v20h18" class="d-frame"/>
-          </g>
-          <g class="d-muted">
-            <path d="M38 78h52M38 92h52M38 106h34" class="d-frame" stroke-width="1.2"/>
-          </g>
-          <text x="18" y="172" class="d-fill-moss d-mono" font-size="13">author-toolkit.zip</text>
-          <g class="d-moss">
-            <path d="M126 94h42" class="d-frame" stroke-width="1.4"/>
-            <path d="M162 89l7 5-7 5" class="d-frame" stroke-width="1.4"/>
-          </g>
-          <g class="d-border">
-            <path d="M198 70h44l10 12h90v78H198z" class="d-frame"/>
-            <path d="M198 82h144" class="d-frame" stroke-width="1"/>
-          </g>
-          <g class="d-muted">
-            <path d="M214 104h74M214 118h96M214 132h58" class="d-frame" stroke-width="1.2"/>
-          </g>
-          <text x="198" y="60" class="d-fill-moss d-mono" font-size="14">author-toolkit</text>
-        </svg>
-      </div>
-    </section>
-
-    <!-- 步骤 2：进入扩展管理 -->
-    <section class="step">
-      <div class="step-text">
-        <div class="step-head">
-          <span class="step-num">02</span>
-          <h2>进入扩展管理</h2>
-        </div>
-        <p>打开 Chrome 浏览器，点右上角的扩展菜单（拼图图标），选择「管理扩展程序」。或是在地址栏输入 chrome://extensions，按回车，进入扩展管理页。</p>
-      </div>
-      <div class="step-art">
-        <svg class="diagram" viewBox="0 0 360 190" role="img" aria-label="从浏览器扩展菜单进入管理扩展程序">
-          <g class="d-border">
-            <rect x="16" y="18" width="328" height="154" rx="4" class="d-frame"/>
-            <path d="M16 46h328" class="d-frame"/>
-            <circle cx="34" cy="32" r="2.4" class="d-fill-current"/>
-            <circle cx="44" cy="32" r="2.4" class="d-fill-current"/>
-            <circle cx="54" cy="32" r="2.4" class="d-fill-current"/>
-            <rect x="64" y="21" width="232" height="18" rx="2" class="d-frame" stroke-width="1"/>
-            <text x="72" y="34" class="d-mono" font-size="13" fill="#6B6B62">chrome://extensions</text>
-          </g>
-          <g class="d-moss">
-            <path transform="translate(313 32) scale(0.78) translate(-313 -32)" d="M306 24H311C311 19 319 19 319 24H324V29C319 29 319 35 324 35V40H319C319 45 311 45 311 40H306V35C301 35 301 29 306 29Z" class="d-frame" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-          </g>
-          <g>
-            <rect x="190" y="54" width="138" height="104" rx="3" class="d-fill-white d-stroke-border"/>
-            <rect x="190" y="54" width="138" height="30" class="d-fill-tint"/>
-            <text x="204" y="75" class="d-fill-moss" font-size="14">管理扩展程序</text>
-            <text x="204" y="107" font-size="14" fill="#6B6B62">访问扩展程序网站</text>
-            <text x="204" y="137" font-size="14" fill="#6B6B62">键盘快捷键</text>
-            <path d="M190 84h138M190 116h138" class="d-stroke-border" stroke-width="0.8"/>
-          </g>
-          <g class="d-moss">
-            <path d="M310 78l6 16-5-2-4 6-3-2 4-6-5-1z" class="d-fill-current"/>
-          </g>
-        </svg>
-      </div>
-    </section>
-
-    <!-- 步骤 3：打开开发者模式 -->
-    <section class="step">
-      <div class="step-text">
-        <div class="step-head">
-          <span class="step-num">03</span>
-          <h2>打开开发者模式</h2>
-        </div>
-        <p>在扩展页右上角打开「开发者模式」（部分浏览器位于左下角）。开启后，页面顶部会出现「加载本地扩展」的入口。</p>
-      </div>
-      <div class="step-art">
-        <svg class="diagram" viewBox="0 0 360 190" role="img" aria-label="在扩展页右上角打开开发者模式">
-          <g class="d-border">
-            <rect x="16" y="18" width="328" height="154" rx="4" class="d-frame"/>
-            <path d="M16 46h328" class="d-frame"/>
-            <text x="32" y="36" font-size="14" fill="#6B6B62">扩展程序</text>
-          </g>
-          <g>
-            <rect x="196" y="24" width="132" height="18" rx="9" class="d-fill-moss"/>
-            <circle cx="318" cy="33" r="6" class="d-fill-white"/>
-            <text x="206" y="37" fill="#fff" font-size="12">开发者模式</text>
-          </g>
-          <g class="d-moss">
-            <path d="M265 52v18" class="d-frame" stroke-width="1.2" stroke-dasharray="3 3"/>
-            <path d="M260 66l5 6 5-6" class="d-frame" stroke-width="1.2"/>
-          </g>
-          <g class="d-border">
-            <rect x="32" y="72" width="86" height="70" rx="3" class="d-frame" stroke-width="1"/>
-            <rect x="130" y="72" width="86" height="70" rx="3" class="d-frame" stroke-width="1"/>
-            <rect x="228" y="72" width="94" height="28" rx="2" class="d-frame" stroke-width="1"/>
-          </g>
-          <g class="d-muted">
-            <path d="M44 92h58M44 104h42M44 116h50" class="d-frame" stroke-width="1.1"/>
-            <path d="M142 92h58M142 104h34" class="d-frame" stroke-width="1.1"/>
-          </g>
-          <text x="232" y="90" class="d-fill-moss" font-size="12">加载已解压扩展</text>
-          <text x="32" y="160" font-size="13" fill="#6B6B62">开启后才会出现本地加载入口</text>
-        </svg>
-      </div>
-    </section>
-
-    <!-- 步骤 4：加载已解压的文件夹 -->
-    <section class="step">
-      <div class="step-text">
-        <div class="step-head">
-          <span class="step-num">04</span>
-          <h2>加载已解压的文件夹</h2>
-        </div>
-        <p>点「加载已解压的扩展程序」，选中第 1 步解压出来的文件夹，然后点击「选择文件夹」，扩展程序页面内出现「网文作者助手」即为安装成功。</p>
-      </div>
-      <div class="step-art">
-        <svg class="diagram" viewBox="0 0 360 190" role="img" aria-label="加载已解压的扩展程序文件夹">
-          <g class="d-border">
-            <rect x="16" y="18" width="328" height="154" rx="4" class="d-frame"/>
-            <path d="M16 46h328" class="d-frame"/>
-            <text x="32" y="36" font-size="14" fill="#6B6B62">扩展程序</text>
-          </g>
-          <g class="d-moss">
-            <rect x="32" y="60" width="168" height="28" rx="2" class="d-fill-moss"/>
-            <text x="46" y="79" fill="#fff" font-size="14">加载已解压的扩展程序</text>
-          </g>
-          <g class="d-border">
-            <rect x="208" y="60" width="100" height="28" rx="2" class="d-frame"/>
-          </g>
-          <text x="222" y="79" font-size="14" fill="#6B6B62">打包扩展程序</text>
-          <g class="d-border">
-            <rect x="48" y="96" width="264" height="68" rx="3" class="d-frame"/>
-            <path d="M48 124h264" class="d-frame" stroke-width="0.8"/>
-          </g>
-          <text x="60" y="116" font-size="14" fill="#6B6B62">选择扩展程序文件夹</text>
-          <g class="d-moss">
-            <path d="M72 134h24v16H72z" class="d-frame" stroke-width="1.3"/>
-            <path d="M72 138h11l4 4h9" class="d-frame" stroke-width="1.3"/>
-          </g>
-          <text x="108" y="148" class="d-fill-moss" font-size="14">author-toolkit</text>
-          <g class="d-border">
-            <rect x="216" y="132" width="76" height="22" rx="2" class="d-frame"/>
-          </g>
-          <text x="224" y="148" font-size="12" fill="#6B6B62">选择文件夹</text>
-        </svg>
-      </div>
-    </section>
-
+<header class="site-header">
+  <div class="site-header-inner">
+    <img class="brand-logo" src="icon.png" alt="">
+    <span class="brand-name">网文作者助手</span>
+    <span class="badge-beta mono">BETA</span>
   </div>
+</header>
 
-  <!-- 安装之后提示 -->
-  <section class="after">
-    <p class="eyebrow">安装之后</p>
-    <div class="after-list">
-      <p><span class="dot" aria-hidden="true"></span>在插件里打开会员中心，填入授权码即可解锁全部功能。授权码与浏览器账号无关，换设备需要重新激活。</p>
-      <p><span class="dot" aria-hidden="true"></span>更新离线包前先备份数据，用新文件夹替换旧文件夹，再在扩展页点一次「重新加载」。</p>
-      <p><span class="dot" aria-hidden="true"></span>Edge 商店版和离线包不要同时装，浏览器会判定为重复扩展；浏览器重启后插件变灰，回扩展页重新打开开关即可，数据不会丢。</p>
-      <p><span class="dot" aria-hidden="true"></span>安装或激活遇到问题时，可通过页脚的邮箱联系我们。</p>
+<main class="main">
+  <section class="hero">
+    <div class="hero-left">
+      <h1 class="hero-title">网文作者助手</h1>
+      <p class="hero-lede">一站式整理站点线索，快捷记录处理进度，提升日常整理效率。</p>
+
+      <div class="install-block">
+        <span class="install-label">安装</span>
+        <span class="install-rule" aria-hidden="true"></span>
+        <p class="browser-note">支持 Edge、Chrome 及 QQ / 360 / 夸克等 Chromium 内核浏览器。</p>
+        <div class="install-links">
+          <a class="install-link" href="https://microsoftedge.microsoft.com/addons/detail/chfgebleelcbdnahedlmfbndcdbofkfh" target="_blank" rel="noopener noreferrer">Edge 扩展商店</a>
+          <div class="install-group">
+            <a class="install-link" href="https://gitee.com/emomooi/author-toolkit/releases/download/latest/author-toolkit.zip" target="_blank" rel="noopener noreferrer">离线安装包</a>
+            <span class="install-sep" aria-hidden="true"></span>
+            <a class="link-guide" href="install.html">安装教程
+              <svg class="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="features">
+        <div class="feature-card">
+          <h2 class="feature-title">快速检索</h2>
+          <p class="feature-text">按关键词批量检索目标站点，快速定位疑似页面，省去逐个站点手动翻找。</p>
+        </div>
+        <div class="feature-card">
+          <h2 class="feature-title">便捷标记</h2>
+          <p class="feature-text">一键把链接标记为疑似、待定、已处理或已排除，处理进度一目了然。</p>
+        </div>
+        <div class="feature-card">
+          <h2 class="feature-title">快速整理线索</h2>
+          <p class="feature-text">线索整理好后可快捷汇总导出，减少重复繁重的复制粘贴操作和表单填写。</p>
+        </div>
+        <div class="feature-card">
+          <h2 class="feature-title">常用站点整合</h2>
+          <p class="feature-text">常用站点集中为入口，免去手工输网址、在多个标签页之间来回跳。</p>
+        </div>
+      </div>
+    </div>
+
+    <aside class="hero-right">
+      <div class="license-card">
+        <div class="license-head">
+          <div class="license-top">
+            <h2 class="license-title">获取授权</h2>
+            <span class="license-tag">公测期</span>
+          </div>
+          <div class="price-row">
+            <span class="price-amount">0.01 元</span>
+            <span class="price-unit">/ 30 天</span>
+          </div>
+          <p class="license-note">公测期体验价 0.01 元 / 30 天。正式版恢复 9.9 元 / 30 天。<br>免费功能永不收费。</p>
+        </div>
+
+        <dl class="license-dl">
+          <div class="license-dl-row">
+            <dt>授权方式</dt>
+            <dd>授权码，一码最多 2 台设备</dd>
+          </div>
+          <div class="license-dl-row">
+            <dt>有效期</dt>
+            <dd>30 天（自激活成功起算）</dd>
+          </div>
+          <div class="license-dl-row">
+            <dt>支付</dt>
+            <dd>支付宝</dd>
+          </div>
+        </dl>
+
+        <div class="license-cta-wrap">
+          <div class="cta-box">
+            <span>获取授权</span>
+            <svg class="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            <span>从插件进入「会员中心」</span>
+          </div>
+          <ol class="cta-steps">
+            <li>1. 打开扩展，进入「会员中心」。</li>
+            <li>2. 按会员中心内的提示获取授权。</li>
+            <li>3. 授权成功后即可在插件内使用全部功能。</li>
+          </ol>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="faq">
+    <h2 class="faq-title">常见问题</h2>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary class="faq-q">我只有qq浏览器、360浏览器、夸克浏览器，怎么办？<span class="faq-plus" aria-hidden="true">+</span></summary>
+        <p class="faq-a">qq、360、夸克等国产浏览器也是chromium内核，插件同样适用。<br>安装方法：进入Edge插件官方商店（https://microsoftedge.microsoft.com/addons/detail/chfgebleelcbdnahedlmfbndcdbofkfh）点击安装即可。<br>需要注意的是，国产浏览器不会自动更新。手动更新，点击页脚「检查更新」移除插件后，重新安装，才能升级到最新版。<br>移除插件会一并移除用户数据和设备ID，一定记得备份数据，重新激活。</p>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">搜狗总是弹验证码怎么办？<span class="faq-plus" aria-hidden="true">+</span></summary>
+        <p class="faq-a">搜狗反爬较为极端，纯人工搜索也会弹验证码，建议使用「批量搜索」/「自动搜索」时，将搜狗排除在外，以减少被风控的风险。</p>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">我搜到的盗文链接可以删除吗？会影响以后再次抓取吗？<span class="faq-plus" aria-hidden="true">+</span></summary>
+        <p class="faq-a">所有链接都可删除。删除后，下次搜到该链接，会当做新链接抓进数据库。</p>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">「已投诉」/「已加白」的链接，怎么放出来？<span class="faq-plus" aria-hidden="true">+</span></summary>
+        <p class="faq-a">方法一：将该链接标记为「盗文」/「待定」，即可将链接从「已投诉」/「已加白」区域放出。方法二：勾选该链接后，点击「重置」，即可将链接归为未处理状态。</p>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">投诉上传的资料涉及隐私，是否有保障？<span class="faq-plus" aria-hidden="true">+</span></summary>
+        <p class="faq-a">本软件无登录系统，无云端服务器，所有数据保存在本地（edge端路径大致为C:\Users\&lt;用户名&gt;\AppData\Local\Microsoft\Edge\User Data\Default\Local Extension Settings\&lt;扩展ID&gt;\），卸载插件会移除所有本地数据，注意备份数据，善用「导入/导出数据」功能。</p>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">授权码能绑定几台设备？<span class="faq-plus" aria-hidden="true">+</span></summary>
+        <p class="faq-a">一个授权码同时最多绑定 2 台设备。重装插件后设备号会变化，可以在会员中心把旧设备解除绑定，再重新激活。</p>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">为什么插件移除重装后，再次激活，激活码显示已激活一个设备？<span class="faq-plus" aria-hidden="true">+</span></summary>
+        <p class="faq-a">因为插件的权限极低，无法读取硬件信息，所以每次激活的设备号是随机的。而卸载插件就会丢失所有用户数据和设备号。重新安装插件后，只需要将另一个设备踢下线即可。卸载后重装会导致数据和登录态丢失，推荐以拖入新离线包的方法升级插件，务必使用「导入/导出数据」功能备份本地数据。</p>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">如果显示“此激活码已达设备上限”，怎么办？<span class="faq-plus" aria-hidden="true">+</span></summary>
+        <p class="faq-a">点击「会员中心」凭订单号找回，可以踢所有设备下线，然后重新激活即可。</p>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">如果我遇到bug解决不了，想要重新安装，怎么办？<span class="faq-plus" aria-hidden="true">+</span></summary>
+        <p class="faq-a">重装流程<br>第一步，先备份数据，点页脚的「导出数据」<br>第二步，进入会员中心，确保激活码只绑定了当前一台设备。<br>第三步，点进浏览器扩展管理，把插件移除，然后重新安装，即可让悬浮球恢复初始原位。<br>第四步，点「导入数据」<br>第五步，进入会员中心，重新激活<br>第六步，把旧设备踢掉（那个是重装前的设备）</p>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">付款成功但没看到授权码？<span class="faq-plus" aria-hidden="true">+</span></summary>
+        <p class="faq-a">回到插件「会员中心」稍等，页面会自动查询并显示授权码；也可以刷新后重试。仍然失败请带上支付宝订单号联系我们。</p>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">以后怎么升级到新版本？<span class="faq-plus" aria-hidden="true">+</span></summary>
+        <p class="faq-a">Edge官方商店版本会自动更新；Chrome 端需要手动拖入新的离线包。升级前务必先导出数据备份。</p>
+      </details>
     </div>
   </section>
 
-  <!-- 页脚信息栏：左侧 © emomooi + 邮箱，右侧文档与更新入口 -->
-  <footer class="page-footer">
-    <div class="footer-left">
-      <a href="https://github.com/emomooi" target="_blank" rel="noreferrer">© 2026 emomooi</a>
-      <span class="dot">·</span>
-      <a href="mailto:novelhelper@163.com">novelhelper@163.com</a>
+  <section class="assurance">
+    <div class="assurance-item">
+      <svg class="assurance-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18v3c0 .6.4 1 1 1h4v-3h3v-3h2l1.4-1.4a6.5 6.5 0 1 0-4-4Z"/><circle cx="16.5" cy="7.5" r=".5"/></svg>
+      <p class="assurance-text">「会员中心」输入授权码激活功能，服务器仅核验有效期与设备数。</p>
     </div>
-    <div class="footer-right">
-      <a href="privacy.html">隐私声明</a>
-      <span class="dot">·</span>
-      <a href="disclaimer.html">免责声明</a>
-      <span class="dot">·</span>
-      <a href="manual.html">使用手册</a>
-      <span class="footer-sep">|</span>
-      <a href="https://github.com/emomooi/author-toolkit-releases/releases" target="_blank" rel="noreferrer">更新日志 / 历史版本</a>
+    <div class="assurance-item">
+      <svg class="assurance-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.7 8.9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1 1 0 0 1 1.5 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1Z"/><path d="m9 12 2 2 4-4"/></svg>
+      <p class="assurance-text">付款在插件内的支付宝流程完成，本站不保存你的支付宝账号与银行卡信息。</p>
     </div>
-  </footer>
+  </section>
+</main>
 
-</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <a class="footer-link" href="https://github.com/emomooi" target="_blank" rel="noopener noreferrer">© 2026 emomooi</a>
+    <span class="footer-sep" aria-hidden="true">·</span>
+    <a class="footer-link" href="https://gitee.com/emomooi/author-toolkit/releases" target="_blank" rel="noopener noreferrer">检查更新</a>
+    <span class="footer-sep" aria-hidden="true">·</span>
+    <a class="footer-link" href="https://emomooi.github.io/author-toolkit-releases/privacy.html">隐私声明</a>
+    <span class="footer-sep" aria-hidden="true">·</span>
+    <a class="footer-link" href="https://emomooi.github.io/author-toolkit-releases/disclaimer.html">免责声明</a>
+    <span class="footer-sep" aria-hidden="true">·</span>
+    <a class="footer-link" href="install.html">安装教程</a>
+    <span class="footer-sep" aria-hidden="true">·</span>
+    <button type="button" class="footer-btn" data-open-contact>联系我们</button>
+    <span class="footer-sep" aria-hidden="true">·</span>
+    <a class="footer-link" href="https://f.wps.cn/g/qRApqY1X/" target="_blank" rel="noopener noreferrer">意见反馈</a>
+  </div>
+</footer>
+
+<dialog class="contact-dialog" id="contactDialog">
+  <div class="dialog-body">
+    <h2 class="dialog-title">联系我们</h2>
+    <p class="dialog-text">遇到问题或需要人工处理授权，可以给我们发邮件。</p>
+    <div class="contact-row">
+      <span class="contact-email">novelhelper@163.com</span>
+      <button type="button" class="copy-btn" id="copyEmailBtn" aria-label="复制邮箱">
+        <svg id="iconCopy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+        <svg id="iconCheck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M20 6 9 17l-5-5"/></svg>
+      </button>
+    </div>
+    <div class="dialog-footer">
+      <button type="button" class="btn-outline" id="contactClose">关闭</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  var dlg = document.getElementById('contactDialog');
+  var openBtns = document.querySelectorAll('[data-open-contact]');
+  for (var i = 0; i < openBtns.length; i++) {
+    openBtns[i].addEventListener('click', function () {
+      if (dlg.showModal) { dlg.showModal(); } else { dlg.setAttribute('open', ''); }
+    });
+  }
+  var closeBtn = document.getElementById('contactClose');
+  if (closeBtn) {
+    closeBtn.addEventListener('click', function () { dlg.close(); });
+  }
+  dlg.addEventListener('click', function (e) {
+    if (e.target === dlg) { dlg.close(); }
+  });
+  var copyBtn = document.getElementById('copyEmailBtn');
+  var iconCopy = document.getElementById('iconCopy');
+  var iconCheck = document.getElementById('iconCheck');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var showDone = function () {
+        iconCopy.style.display = 'none';
+        iconCheck.style.display = 'inline-block';
+        setTimeout(function () {
+          iconCopy.style.display = 'inline-block';
+          iconCheck.style.display = 'none';
+        }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText('novelhelper@163.com').then(showDone, function () {});
+      }
+    });
+  }
+})();
+</script>
+
 </body>
 </html>
