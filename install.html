@@ -24,6 +24,15 @@
     line-height:1.6;
   }
 
+  /* ===== 返回首页（右上角） ===== */
+  .back-home{
+    position:fixed;top:18px;right:24px;z-index:10;
+    font-size:14px;color:var(--muted);
+    text-decoration:none;background:none;border:none;
+    transition:color .15s;
+  }
+  .back-home:hover{color:var(--moss-deep);}
+
   /* ===== 版心 ===== */
   .container{max-width:768px;margin:0 auto;padding:48px 20px;}
 
@@ -120,6 +129,7 @@
 </style>
 </head>
 <body>
+<a class="back-home" href="index.html">← 返回首页</a>
 <div class="container">
 
   <!-- 标题区 -->
