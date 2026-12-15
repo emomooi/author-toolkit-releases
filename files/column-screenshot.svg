@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 720" width="100%" height="100%" style="background-color: #F8FAFC; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
+  
+  <defs>
+    <!-- 顶部淡雅背景渐变 -->
+    <linearGradient id="top-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F3F6FA"/>
+      <stop offset="50%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EEF4F9"/>
+    </linearGradient>
+    <!-- 作品封面古纸渐变 -->
+    <linearGradient id="paper-cover" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E6DFC9"/>
+      <stop offset="50%" stop-color="#D5CBAF"/>
+      <stop offset="100%" stop-color="#C4B898"/>
+    </linearGradient>
+    <!-- 手机屏幕裁剪 -->
+    <clipPath id="screen-clip">
+      <rect x="20" y="20" width="360" height="680" rx="20"/>
+    </clipPath>
+    <!-- 封面裁剪 -->
+    <clipPath id="book-clip">
+      <rect x="34" y="372" width="76" height="104" rx="5"/>
+    </clipPath>
+  </defs>
+
+  <!-- 手机外框 -->
+  <rect x="20" y="20" width="360" height="680" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+
+  <g clip-path="url(#screen-clip)">
+    <!-- 顶部背景色 -->
+    <rect x="20" y="20" width="360" height="250" fill="url(#top-bg)"/>
+    <!-- 顶部粉色装饰圆点 -->
+    <circle cx="246" cy="66" r="18" fill="#F8D5D3" opacity="0.75"/>
+    <!-- 顶部右上淡蓝块 -->
+    <path d="M 320 20 L 380 20 L 380 130 Q 350 90 320 60 Z" fill="#E3EEF8" opacity="0.6"/>
+
+    <!-- ================= 状态栏与导航栏 ================= -->
+    <text x="40" y="44" font-size="12" font-weight="600" fill="#111827">19:49</text>
+    <rect x="312" y="34" width="24" height="10" rx="2" fill="none" stroke="#111827" stroke-width="1"/>
+    <rect x="315" y="36" width="16" height="6" rx="1" fill="#111827"/>
+
+    <!-- 返回箭头 -->
+    <path d="M 46 68 L 36 76 L 46 84" fill="none" stroke="#1F2937" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    <!-- 专栏名 -->
+    <text x="200" y="82" font-size="18" font-weight="600" fill="#111827" text-anchor="middle">悼红轩</text>
+
+    <!-- 筛选图标 -->
+    <path d="M 310 67 L 324 67 L 319 74 L 319 82 L 315 80 L 315 74 Z" fill="none" stroke="#1F2937" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- 更多按钮 -->
+    <circle cx="346" cy="75" r="2" fill="#1F2937"/>
+    <circle cx="354" cy="75" r="2" fill="#1F2937"/>
+    <circle cx="362" cy="75" r="2" fill="#1F2937"/>
+
+    <!-- ================= 作者信息区 ================= -->
+    <!-- 作者头像（简化古风书生/印章风头像） -->
+    <g transform="translate(38, 112)">
+      <!-- 底影 -->
+      <ellipse cx="26" cy="68" rx="18" ry="5" fill="#D1E3D8"/>
+      <!-- 身体/长衫 -->
+      <path d="M 10 64 Q 26 48 42 64 L 38 68 L 14 68 Z" fill="#3B7A57"/>
+      <!-- 头部 -->
+      <circle cx="26" cy="34" r="12" fill="#FDE4CF"/>
+      <!-- 发髻/帽子 -->
+      <path d="M 14 32 Q 26 14 38 32 Q 30 26 14 32 Z" fill="#2E4A3E"/>
+      <circle cx="26" cy="18" r="4" fill="#2E4A3E"/>
+      <!-- 简化五官/书本 -->
+      <rect x="12" y="36" width="12" height="8" rx="1" fill="#F7F3E8" stroke="#8C7A5B" stroke-width="1"/>
+    </g>
+
+    <!-- 作者名 + V 标 -->
+    <text x="112" y="128" font-size="19" font-weight="700" fill="#111827">曹雪芹</text>
+    <path d="M 180 113 L 188 126 L 196 113 L 192 113 L 188 120 L 184 113 Z" fill="#F59E0B"/>
+
+    <!-- 作者ID -->
+    <text x="112" y="149" font-size="12" fill="#374151">作者ID:1234567</text>
+    <!-- 复制小图标 -->
+    <rect x="204" y="139" width="8" height="10" rx="1" fill="none" stroke="#4B5563" stroke-width="1.2"/>
+    <path d="M 207 137 L 214 137 L 214 146" fill="none" stroke="#4B5563" stroke-width="1.2"/>
+
+    <!-- 总积分 -->
+    <text x="112" y="170" font-size="12" fill="#374151">总积分：9999亿</text>
+
+    <!-- 最近更新作品 -->
+    <text x="112" y="192" font-size="12" fill="#059669">最近更新作品：《红楼梦》</text>
+
+    <!-- ================= 三个操作按钮 ================= -->
+    <!-- 按钮 1：分享 -->
+    <rect x="34" y="272" width="104" height="42" rx="8" fill="#F0F9F6" stroke="#A7D7C5" stroke-width="1.2"/>
+    <!-- 分享图标 -->
+    <circle cx="49" cy="293" r="2.5" fill="none" stroke="#059669" stroke-width="1.5"/>
+    <circle cx="58" cy="286" r="2.5" fill="none" stroke="#059669" stroke-width="1.5"/>
+    <circle cx="58" cy="300" r="2.5" fill="none" stroke="#059669" stroke-width="1.5"/>
+    <line x1="51" y1="291" x2="56" y2="288" stroke="#059669" stroke-width="1.3"/>
+    <line x1="51" y1="295" x2="56" y2="298" stroke="#059669" stroke-width="1.3"/>
+    <text x="94" y="289" font-size="12" fill="#059669" text-anchor="middle">id1234567</text>
+    <text x="94" y="305" font-size="11" fill="#059669" text-anchor="middle">分享</text>
+
+    <!-- 按钮 2：收藏作者 -->
+    <rect x="148" y="272" width="104" height="42" rx="8" fill="#F0F9F6" stroke="#A7D7C5" stroke-width="1.2"/>
+    <!-- 星星图标 -->
+    <path d="M 164 282 L 167 289 L 174 290 L 169 295 L 170 302 L 164 298 L 158 302 L 159 295 L 154 290 L 161 289 Z" fill="none" stroke="#059669" stroke-width="1.5" stroke-linejoin="round"/>
+    <text x="212" y="289" font-size="12" font-weight="600" fill="#059669" text-anchor="middle">9999</text>
+    <text x="212" y="305" font-size="11" fill="#059669" text-anchor="middle">收藏作者</text>
+
+    <!-- 按钮 3：炸TA霸王票 -->
+    <rect x="262" y="272" width="104" height="42" rx="8" fill="#F0F9F6" stroke="#A7D7C5" stroke-width="1.2"/>
+    <!-- 点赞图标 -->
+    <path d="M 276 292 L 280 292 L 283 284 L 287 286 L 286 292 L 294 292 L 292 301 L 278 301 Z" fill="none" stroke="#059669" stroke-width="1.5" stroke-linejoin="round"/>
+    <text x="324" y="297" font-size="11.5" fill="#059669" text-anchor="middle">炸TA霸王票</text>
+
+    <!-- ================= 系列栏 ================= -->
+    <!-- 绿色竖条 -->
+    <rect x="34" y="342" width="4" height="15" rx="1" fill="#059669"/>
+    <text x="44" y="355" font-size="13.5" font-weight="600" fill="#059669">无所属系列</text>
+    <text x="366" y="355" font-size="13.5" fill="#059669" text-anchor="end">共1本 ∧</text>
+    <line x1="34" y1="362" x2="366" y2="362" stroke="#059669" stroke-width="1" opacity="0.7"/>
+
+    <!-- ================= 作品卡片《红楼梦》 ================= -->
+    <!-- 封面图：古纸底 + 书法书名 -->
+    <g clip-path="url(#book-clip)">
+      <rect x="34" y="372" width="76" height="104" fill="url(#paper-cover)"/>
+      <!-- 纸张暗纹线条 -->
+      <path d="M 34 395 Q 58 388 110 402" fill="none" stroke="#B5A684" stroke-width="1" opacity="0.5"/>
+      <path d="M 34 440 Q 72 450 110 436" fill="none" stroke="#B5A684" stroke-width="1" opacity="0.5"/>
+      <!-- 竖排/简写书名 -->
+      <text x="72" y="415" font-size="18" font-weight="700" fill="#2C2416" text-anchor="middle" style="font-family: serif;">红楼</text>
+      <text x="72" y="440" font-size="18" font-weight="700" fill="#2C2416" text-anchor="middle" style="font-family: serif;">梦</text>
+      <!-- 红色小印章 -->
+      <rect x="84" y="446" width="9" height="9" rx="1" fill="#B91C1C" opacity="0.8"/>
+    </g>
+    <rect x="34" y="372" width="76" height="104" rx="5" fill="none" stroke="#C7BFAE" stroke-width="1"/>
+
+    <!-- 作品标题 -->
+    <text x="122" y="390" font-size="16" font-weight="700" fill="#111827">红楼梦</text>
+
+    <!-- 分类与字数状态 -->
+    <text x="122" y="412" font-size="11.5" fill="#6B7280">原创-爱情-古色古香-古典</text>
+    <text x="366" y="412" font-size="11.5" fill="#6B7280" text-anchor="end">73.1万·完结</text>
+
+    <!-- 主角/别名 -->
+    <text x="122" y="432" font-size="11.5" fill="#6B7280">金陵十二钗</text>
+
+    <!-- 发表时间与作品ID -->
+    <text x="122" y="454" font-size="11" fill="#6B7280">发表：1763-03-01 12:00:00</text>
+    <text x="366" y="454" font-size="11" fill="#6B7280" text-anchor="end">ID: 1234567</text>
+    <!-- 复制小图标 -->
+    <rect x="367" y="444" width="7" height="9" rx="1" fill="none" stroke="#6B7280" stroke-width="1.1"/>
+
+    <!-- 标签栏 -->
+    <!-- 红色小标签图标 -->
+    <path d="M 122 468 L 127 464 L 132 469 L 127 474 Z" fill="none" stroke="#EF4444" stroke-width="1.2"/>
+    <circle cx="125.5" cy="466.5" r="0.8" fill="#EF4444"/>
+    <text x="138" y="474" font-size="11.5" fill="#059669">古典名著,古色古香,BE</text>
+
+    <!-- 底部留白与手机横条 -->
+    <rect x="130" y="684" width="140" height="5" rx="2.5" fill="#CBD5E1"/>
+  </g>
+</svg>

@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 700" width="100%" height="100%" style="background-color: #F8FAFC; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
+  
+  <defs>
+    <!-- 封面水彩远山渐变 -->
+    <linearGradient id="mt-grad1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A9DDD4"/>
+      <stop offset="100%" stop-color="#E4F7F4"/>
+    </linearGradient>
+    <linearGradient id="mt-grad2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8CCFC3"/>
+      <stop offset="100%" stop-color="#D5F2EC"/>
+    </linearGradient>
+    <!-- 封面裁剪圆角 -->
+    <clipPath id="cover-clip">
+      <rect x="34" y="100" width="84" height="112" rx="6"/>
+    </clipPath>
+  </defs>
+
+  <!-- 手机外框 -->
+  <rect x="20" y="20" width="360" height="660" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+
+  <!-- 顶部绿色导航栏 -->
+  <path d="M 20 40 Q 20 20 40 20 L 360 20 Q 380 20 380 40 L 380 84 L 20 84 Z" fill="#008B75"/>
+  
+  <!-- 状态栏时间/电池占位 -->
+  <text x="42" y="42" font-size="11" fill="#FFFFFF" opacity="0.9">19:41</text>
+  <rect x="305" y="34" width="22" height="9" rx="2" fill="none" stroke="#FFFFFF" stroke-width="1" opacity="0.9"/>
+  <rect x="308" y="36" width="14" height="5" rx="1" fill="#FFFFFF" opacity="0.9"/>
+
+  <!-- 返回箭头 -->
+  <path d="M 44 58 L 36 64 L 44 70" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- 作品标题 -->
+  <text x="200" y="70" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">红楼梦</text>
+  
+  <!-- 右侧更多按钮 -->
+  <circle cx="354" cy="64" r="2" fill="#FFFFFF"/>
+  <circle cx="362" cy="64" r="2" fill="#FFFFFF"/>
+  <circle cx="370" cy="64" r="2" fill="#FFFFFF"/>
+
+  <!-- ================= 书籍信息区 ================= -->
+  <!-- 封面图：水彩青绿远山 + 枝叶意境 -->
+  <g clip-path="url(#cover-clip)">
+    <rect x="34" y="100" width="84" height="112" fill="#EDF9F7"/>
+    
+    <!-- 远山 1 -->
+    <path d="M 30 212 L 40 115 Q 55 95 75 105 Q 95 118 108 150 L 118 212 Z" fill="url(#mt-grad1)"/>
+    <!-- 远山 2 -->
+    <path d="M 34 150 Q 58 135 78 155 Q 96 172 118 160 L 118 212 L 34 212 Z" fill="url(#mt-grad2)" opacity="0.85"/>
+    <!-- 云雾白雾 -->
+    <ellipse cx="64" cy="170" rx="34" ry="12" fill="#FFFFFF" opacity="0.65"/>
+    <ellipse cx="88" cy="188" rx="28" ry="10" fill="#FFFFFF" opacity="0.55"/>
+
+    <!-- 枝叶 -->
+    <path d="M 34 108 Q 58 114 84 128" fill="none" stroke="#85BFA9" stroke-width="1.2"/>
+    <path d="M 34 124 Q 52 130 68 142" fill="none" stroke="#9ACBB8" stroke-width="1"/>
+    <!-- 小叶 -->
+    <ellipse cx="52" cy="114" rx="4" ry="2" transform="rotate(20 52 114)" fill="#7EB8A2"/>
+    <ellipse cx="64" cy="119" rx="4.5" ry="2" transform="rotate(30 64 119)" fill="#8FC5B1"/>
+    <ellipse cx="75" cy="126" rx="4" ry="1.8" transform="rotate(35 75 126)" fill="#7EB8A2"/>
+    <ellipse cx="46" cy="128" rx="3.8" ry="1.8" transform="rotate(-15 46 128)" fill="#8FC5B1"/>
+    <ellipse cx="58" cy="135" rx="4" ry="1.8" transform="rotate(25 58 135)" fill="#7EB8A2"/>
+
+    <!-- 封面书名小字 -->
+    <text x="76" y="196" font-size="11" font-weight="600" fill="#2F6F63" text-anchor="middle" opacity="0.9">红楼梦</text>
+  </g>
+  <rect x="34" y="100" width="84" height="112" rx="6" fill="none" stroke="#D5E5E1" stroke-width="1"/>
+
+  <!-- 作者名 -->
+  <text x="132" y="118" font-size="15" font-weight="600" fill="#1F2937">作者 · 曹雪芹</text>
+
+  <!-- 作者专栏按钮 -->
+  <rect x="308" y="99" width="62" height="24" rx="12" fill="#008B75"/>
+  <text x="339" y="115" font-size="11" fill="#FFFFFF" text-anchor="middle">作者专栏</text>
+
+  <!-- 基础信息 -->
+  <text x="132" y="142" font-size="11.5" fill="#6B7280">类型：原创-爱情-古色古香</text>
+  <text x="132" y="161" font-size="11.5" fill="#6B7280">字数：731,017(完结)</text>
+  <text x="132" y="180" font-size="11.5" fill="#6B7280">状态：已签约</text>
+  <text x="132" y="199" font-size="11.5" fill="#6B7280">作品积分：9,999,999,999</text>
+
+  <!-- 操作按钮栏（双行：标题 + 9999） -->
+  <!-- 开始阅读 -->
+  <rect x="34" y="224" width="74" height="42" rx="6" fill="#008B75"/>
+  <text x="71" y="250" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">开始阅读</text>
+
+  <!-- 已收藏 9999 -->
+  <rect x="116" y="224" width="80" height="42" rx="6" fill="#FFFFFF" stroke="#008B75" stroke-width="1.5"/>
+  <text x="156" y="241" font-size="11.5" fill="#008B75" text-anchor="middle">★ 已收藏</text>
+  <text x="156" y="258" font-size="11" fill="#1F2937" text-anchor="middle">9999</text>
+
+  <!-- 霸王票 9999 -->
+  <rect x="204" y="224" width="78" height="42" rx="6" fill="#FFFFFF" stroke="#008B75" stroke-width="1.5"/>
+  <text x="243" y="241" font-size="11.5" fill="#008B75" text-anchor="middle">霸王票</text>
+  <text x="243" y="258" font-size="11" fill="#1F2937" text-anchor="middle">9999</text>
+
+  <!-- 灌溉 9999 -->
+  <rect x="290" y="224" width="76" height="42" rx="6" fill="#FFFFFF" stroke="#008B75" stroke-width="1.5"/>
+  <text x="328" y="241" font-size="11.5" fill="#008B75" text-anchor="middle">灌溉</text>
+  <text x="328" y="258" font-size="11" fill="#1F2937" text-anchor="middle">9999</text>
+
+  <!-- 浅灰分隔条 -->
+  <rect x="20" y="276" width="360" height="8" fill="#F1F5F9"/>
+  <line x1="20" y1="276" x2="380" y2="276" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- 最新更新栏 -->
+  <text x="34" y="306" font-size="12.5" font-weight="600" fill="#008B75">最新更新：</text>
+  <text x="100" y="306" font-size="12.5" fill="#374151">1763年3月1日</text>
+  <text x="350" y="306" font-size="12.5" fill="#008B75" text-anchor="end">目录</text>
+  <line x1="34" y1="316" x2="366" y2="316" stroke="#008B75" stroke-width="1" opacity="0.4"/>
+
+  <!-- ================= 文案区 ================= -->
+  <text x="34" y="344" font-size="14" fill="#374151">满纸荒唐言，一把辛酸泪。</text>
+  <text x="34" y="370" font-size="14" fill="#374151">都云作者痴，谁解其中味？</text>
+
+  <!-- 简化横线代替长文案 -->
+  <rect x="34" y="390" width="320" height="6" rx="3" fill="#E2E8F0"/>
+  <rect x="34" y="406" width="280" height="6" rx="3" fill="#E2E8F0"/>
+
+  <text x="50" y="442" font-size="14" fill="#374151">贾宝玉：“这个妹妹我曾见过的。”</text>
+  <text x="50" y="466" font-size="14" fill="#1F2937">林黛玉：“好生奇怪，倒像在哪里见过一般。”</text>
+
+  <!-- 后续段落用横线简化 -->
+  <rect x="50" y="488" width="290" height="6" rx="3" fill="#E2E8F0"/>
+  <rect x="50" y="504" width="230" height="6" rx="3" fill="#E2E8F0"/>
+  <rect x="34" y="532" width="310" height="6" rx="3" fill="#E2E8F0"/>
+  <rect x="34" y="548" width="260" height="6" rx="3" fill="#E2E8F0"/>
+  <rect x="34" y="564" width="300" height="6" rx="3" fill="#E2E8F0"/>
+
+  <!-- 底部手机横条 -->
+  <rect x="130" y="664" width="140" height="5" rx="2.5" fill="#CBD5E1"/>
+</svg>

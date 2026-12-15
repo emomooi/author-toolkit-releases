@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 780" width="100%" height="100%" style="background-color: #F8FAFC; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
+  
+  <defs>
+    <!-- 顶部青绿渐变 -->
+    <linearGradient id="header-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00A896"/>
+      <stop offset="100%" stop-color="#05C7B5"/>
+    </linearGradient>
+    <!-- 封面水彩远山渐变（与前台文案截图统一） -->
+    <linearGradient id="mt-grad1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A9DDD4"/>
+      <stop offset="100%" stop-color="#E4F7F4"/>
+    </linearGradient>
+    <linearGradient id="mt-grad2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8CCFC3"/>
+      <stop offset="100%" stop-color="#D5F2EC"/>
+    </linearGradient>
+    <clipPath id="screen-clip">
+      <rect x="20" y="20" width="360" height="740" rx="20"/>
+    </clipPath>
+    <clipPath id="cover-clip">
+      <rect x="28" y="116" width="72" height="98" rx="6"/>
+    </clipPath>
+  </defs>
+
+  <!-- 手机外框 -->
+  <rect x="20" y="20" width="360" height="740" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+
+  <g clip-path="url(#screen-clip)">
+    <!-- ================= 顶部栏 ================= -->
+    <rect x="20" y="20" width="360" height="86" fill="url(#header-grad)"/>
+    
+    <!-- 状态栏 -->
+    <text x="42" y="43" font-size="12" font-weight="600" fill="#FFFFFF">19:40</text>
+    <rect x="312" y="34" width="24" height="10" rx="2" fill="none" stroke="#FFFFFF" stroke-width="1"/>
+    <rect x="315" y="36" width="16" height="6" rx="1" fill="#FFFFFF"/>
+
+    <!-- 返回箭头 -->
+    <path d="M 46 64 L 36 72 L 46 80" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- 标题 -->
+    <text x="200" y="79" font-size="18" font-weight="600" fill="#FFFFFF" text-anchor="middle">更新旧文</text>
+    <!-- 右侧小图标 + 更多 -->
+    <circle cx="332" cy="71" r="8" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="362" y="75" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">···</text>
+
+    <!-- ================= 书籍信息区 ================= -->
+    <!-- 左上封面（浅绿远山，与前台文案截图统一） -->
+    <g clip-path="url(#cover-clip)">
+      <rect x="28" y="116" width="72" height="98" fill="#EDF9F7"/>
+      <g transform="translate(28,116) scale(0.8571,0.875) translate(-34,-100)">
+        <path d="M 30 212 L 40 115 Q 55 95 75 105 Q 95 118 108 150 L 118 212 Z" fill="url(#mt-grad1)"/>
+        <path d="M 34 150 Q 58 135 78 155 Q 96 172 118 160 L 118 212 L 34 212 Z" fill="url(#mt-grad2)" opacity="0.85"/>
+        <ellipse cx="64" cy="170" rx="34" ry="12" fill="#FFFFFF" opacity="0.65"/>
+        <ellipse cx="88" cy="188" rx="28" ry="10" fill="#FFFFFF" opacity="0.55"/>
+        <path d="M 34 108 Q 58 114 84 128" fill="none" stroke="#85BFA9" stroke-width="1.2"/>
+        <path d="M 34 124 Q 52 130 68 142" fill="none" stroke="#9ACBB8" stroke-width="1"/>
+        <ellipse cx="52" cy="114" rx="4" ry="2" transform="rotate(20 52 114)" fill="#7EB8A2"/>
+        <ellipse cx="64" cy="119" rx="4.5" ry="2" transform="rotate(30 64 119)" fill="#8FC5B1"/>
+        <ellipse cx="75" cy="126" rx="4" ry="1.8" transform="rotate(35 75 126)" fill="#7EB8A2"/>
+        <ellipse cx="46" cy="128" rx="3.8" ry="1.8" transform="rotate(-15 46 128)" fill="#8FC5B1"/>
+        <ellipse cx="58" cy="135" rx="4" ry="1.8" transform="rotate(25 58 135)" fill="#7EB8A2"/>
+        <text x="76" y="196" font-size="11" font-weight="600" fill="#2F6F63" text-anchor="middle" opacity="0.9">红楼梦</text>
+      </g>
+    </g>
+    <rect x="28" y="116" width="72" height="98" rx="6" fill="none" stroke="#E5E7EB" stroke-width="1"/>
+
+    <!-- 右上书名及信息 -->
+    <text x="112" y="130" font-size="16" font-weight="700" fill="#111827">红楼梦</text>
+    
+    <!-- 分类 + 字数完结 -->
+    <text x="112" y="153" font-size="12" fill="#374151">古代言情</text>
+    <text x="374" y="153" font-size="12" fill="#6B7280" text-anchor="end">731,017·完结</text>
+
+    <!-- 原创-言情-古色古香 + 收藏 -->
+    <text x="112" y="174" font-size="12" fill="#374151">原创-言情-古色古香</text>
+    <text x="374" y="174" font-size="12" fill="#6B7280" text-anchor="end">9999收藏</text>
+
+    <!-- 金陵十二钗 -->
+    <text x="112" y="195" font-size="12" fill="#374151">金陵十二钗</text>
+
+    <!-- 薄荷绿标签 -->
+    <text x="112" y="220" font-size="12" fill="#05B5A4">古典名著,豪门世家,木石前盟,盛衰兴亡,悲剧美学</text>
+
+    <!-- ================= 文章简介 ================= -->
+    <text x="28" y="250" font-size="14" font-weight="600" fill="#111827">文章简介：</text>
+    <text x="28" y="272" font-size="11.5" fill="#4B5563">《红楼梦》以贾、史、王、薛四大家族的兴衰为背景，</text>
+    <text x="28" y="290" font-size="11.5" fill="#4B5563">以贾宝玉与林黛玉、薛宝钗的爱情婚姻悲剧为主线，</text>
+    <text x="28" y="308" font-size="11.5" fill="#4B5563">展现了封建社会末期的世态百相与人生幻灭。</text>
+    <text x="374" y="326" font-size="11.5" fill="#6B7280" text-anchor="end">展开 ∨</text>
+
+    <!-- 主角/配角/其他/ID -->
+    <text x="28" y="352" font-size="12.5" fill="#111827">主角：</text>
+    <text x="68" y="352" font-size="12.5" fill="#4B5563">贾宝玉、林黛玉</text>
+
+    <text x="28" y="373" font-size="12.5" fill="#111827">配角：</text>
+    <text x="68" y="373" font-size="12.5" fill="#4B5563">薛宝钗、王熙凤、贾母、史湘云</text>
+
+    <text x="28" y="394" font-size="12.5" fill="#111827">其他：</text>
+    <text x="68" y="394" font-size="12.5" fill="#4B5563">金陵十二钗正册</text>
+
+    <text x="28" y="415" font-size="12.5" fill="#111827">ID：</text>
+    <text x="58" y="415" font-size="12.5" fill="#374151">1234567</text>
+    <!-- 复制图标 -->
+    <rect x="116" y="404" width="8" height="10" rx="1" fill="none" stroke="#6B7280" stroke-width="1.2"/>
+    <path d="M 119 402 L 126 402 L 126 411" fill="none" stroke="#6B7280" stroke-width="1.2"/>
+
+    <!-- ================= 选项卡：基本信息 / 基础数据 ================= -->
+    <path d="M 20 452 L 20 436 Q 20 424 32 424 L 205 424 Q 218 424 226 436 L 242 458 L 242 780 L 20 780 Z" fill="#F2FBF9"/>
+    <path d="M 20 436 Q 20 424 32 424 L 205 424 Q 218 424 226 436 L 242 458" fill="none" stroke="#B5EBE2" stroke-width="1.5"/>
+    
+    <text x="130" y="447" font-size="15" font-weight="600" fill="#111827" text-anchor="middle">基本信息</text>
+    <text x="306" y="447" font-size="14" fill="#4B5563" text-anchor="middle">基础数据</text>
+    <rect x="242" y="424" width="138" height="34" fill="#F8FAFC"/>
+
+    <!-- ================= 三个操作按钮 ================= -->
+    <rect x="24" y="472" width="106" height="30" rx="15" fill="#FFFFFF" stroke="#05B5A4" stroke-width="1.3"/>
+    <text x="77" y="492" font-size="12.5" fill="#05B5A4" text-anchor="middle">修改封面</text>
+
+    <rect x="147" y="472" width="106" height="30" rx="15" fill="#FFFFFF" stroke="#05B5A4" stroke-width="1.3"/>
+    <text x="200" y="492" font-size="12.5" fill="#05B5A4" text-anchor="middle">修改文案</text>
+
+    <rect x="270" y="472" width="106" height="30" rx="15" fill="#FFFFFF" stroke="#05B5A4" stroke-width="1.3"/>
+    <text x="323" y="492" font-size="12.5" fill="#05B5A4" text-anchor="middle">防盗</text>
+
+    <!-- ================= 章节列表 ================= -->
+    <!-- 第 80 回 -->
+    <g transform="translate(0, 518)">
+      <circle cx="34" cy="18" r="5" fill="none" stroke="#374151" stroke-width="1.5"/>
+      <text x="52" y="22" font-size="13" font-weight="600" fill="#111827">第八十回 美香菱屈受贪夫棒</text>
+      <rect x="300" y="4" width="56" height="18" rx="9" fill="#F3EFE6" stroke="#927245" stroke-width="1"/>
+      <text x="328" y="17" font-size="10" fill="#927245" text-anchor="middle">福利番外</text>
+      <text x="52" y="40" font-size="10.5" fill="#6B7280">1763-03-01 12:28...  4999千字  999点击</text>
+      <line x1="28" y1="48" x2="374" y2="48" stroke="#E5E7EB" stroke-width="1"/>
+    </g>
+
+    <!-- 第 79 回 -->
+    <g transform="translate(0, 566)">
+      <circle cx="34" cy="18" r="5" fill="none" stroke="#374151" stroke-width="1.5"/>
+      <text x="52" y="22" font-size="13" font-weight="600" fill="#111827">第七十九回 薛文龙悔娶河东狮</text>
+      <rect x="300" y="4" width="56" height="18" rx="9" fill="#F3EFE6" stroke="#927245" stroke-width="1"/>
+      <text x="328" y="17" font-size="10" fill="#927245" text-anchor="middle">福利番外</text>
+      <text x="52" y="40" font-size="10.5" fill="#6B7280">1763-02-27 12:00...  3888千字  9999点击</text>
+      <line x1="28" y1="48" x2="374" y2="48" stroke="#E5E7EB" stroke-width="1"/>
+    </g>
+
+    <!-- 第 78 回 -->
+    <g transform="translate(0, 614)">
+      <circle cx="34" cy="18" r="5" fill="none" stroke="#374151" stroke-width="1.5"/>
+      <text x="52" y="22" font-size="13" font-weight="600" fill="#111827">第七十八回 老学士闲征姽婳词</text>
+      <rect x="300" y="4" width="56" height="18" rx="9" fill="#F3EFE6" stroke="#927245" stroke-width="1"/>
+      <text x="328" y="17" font-size="10" fill="#927245" text-anchor="middle">福利番外</text>
+      <text x="52" y="40" font-size="10.5" fill="#6B7280">1763-02-20 12:36...  4999千字  9999点击</text>
+      <line x1="28" y1="48" x2="374" y2="48" stroke="#E5E7EB" stroke-width="1"/>
+    </g>
+
+    <!-- 第 77 回 -->
+    <g transform="translate(0, 662)">
+      <circle cx="34" cy="18" r="5" fill="none" stroke="#374151" stroke-width="1.5"/>
+      <text x="52" y="22" font-size="13" font-weight="600" fill="#111827">第七十七回 俏丫鬟抱屈夭风流</text>
+      <rect x="300" y="4" width="56" height="18" rx="9" fill="#F3EFE6" stroke="#927245" stroke-width="1"/>
+      <text x="328" y="17" font-size="10" fill="#927245" text-anchor="middle">付费番外</text>
+      <text x="52" y="40" font-size="10.5" fill="#6B7280">1763-02-15 12:00...  3000千字  9999点击</text>
+    </g>
+
+    <!-- ================= 右侧悬浮按钮 ================= -->
+    <g transform="translate(344, 600)">
+      <!-- 向上圆钮 -->
+      <circle cx="0" cy="-46" r="20" fill="#FFFFFF" stroke="#05B5A4" stroke-width="1.5"/>
+      <path d="M 0 -52 L -6 -44 L 6 -44 Z" fill="none" stroke="#05B5A4" stroke-width="1.5"/>
+      <line x1="0" y1="-44" x2="0" y2="-36" stroke="#05B5A4" stroke-width="1.5"/>
+
+      <!-- 展开更多 -->
+      <circle cx="0" cy="0" r="20" fill="#FFFFFF" stroke="#05B5A4" stroke-width="1.5"/>
+      <text x="0" y="-2" font-size="9" fill="#05B5A4" text-anchor="middle">展开</text>
+      <text x="0" y="9" font-size="9" fill="#05B5A4" text-anchor="middle">更多</text>
+
+      <!-- 向下圆钮 -->
+      <circle cx="0" cy="46" r="20" fill="#FFFFFF" stroke="#05B5A4" stroke-width="1.5"/>
+      <path d="M 0 52 L -6 44 L 6 44 Z" fill="none" stroke="#05B5A4" stroke-width="1.5"/>
+      <line x1="0" y1="44" x2="0" y2="36" stroke="#05B5A4" stroke-width="1.5"/>
+    </g>
+
+    <!-- ================= 底部栏 ================= -->
+    <line x1="20" y1="712" x2="380" y2="712" stroke="#E5E7EB" stroke-width="1"/>
+    <circle cx="142" cy="736" r="11" fill="none" stroke="#05B5A4" stroke-width="1.5"/>
+    <line x1="137" y1="736" x2="147" y2="736" stroke="#05B5A4" stroke-width="1.5"/>
+    <line x1="142" y1="731" x2="142" y2="741" stroke="#05B5A4" stroke-width="1.5"/>
+    <text x="162" y="741" font-size="15" font-weight="600" fill="#05B5A4">添加新章节</text>
+
+    <!-- 底部手机横条 -->
+    <rect x="130" y="754" width="140" height="4" rx="2" fill="#CBD5E1"/>
+  </g>
+</svg>
