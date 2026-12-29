@@ -1,0 +1,27 @@
+{
+  "updated": "2026-12-29",
+  "entries": [
+    { "match": ["gname"], "label": "GName", "dmca": false, "urls": [ { "text": "GName abuse 投诉", "url": "https://gname.vip/abuse/category/3" } ] },
+    { "match": ["juming", "聚名"], "label": "聚名 Juming", "dmca": false, "urls": [ { "text": "聚名 举报/投诉", "url": "https://www.juming.com/jubao_msqq.htm" } ] },
+    { "match": ["racknerd"], "label": "RackNerd", "dmca": false, "urls": [ { "text": "RackNerd abuse 工单", "url": "https://my.racknerd.com/submitticket.php?step=2&deptid=4" } ] },
+    { "match": ["cloudflare"], "label": "Cloudflare", "dmca": true, "urls": [ { "text": "Cloudflare DMCA", "url": "https://abuse.cloudflare.com/dmca" } ] },
+    { "match": ["ovh"], "label": "OVH", "dmca": true, "urls": [ { "text": "OVH 主站 abuse", "url": "https://www.ovhcloud.com/en/abuse/" }, { "text": "OVH 美国 · 版权/abuse", "url": "https://us.ovhcloud.com/abuse/#!/copyright" } ] },
+    { "match": ["spartanhost", "spartan host"], "label": "Spartan Host", "dmca": false, "urls": [ { "text": "SpartanHost 工单 · 部门1", "url": "https://billing.spartanhost.net/submitticket.php?step=2&deptid=1" }, { "text": "SpartanHost 工单 · 部门3", "url": "https://billing.spartanhost.net/submitticket.php?step=2&deptid=3" } ] },
+    { "match": ["google"], "label": "Google Cloud", "dmca": false, "urls": [ { "text": "Google Cloud 滥用举报", "url": "https://support.google.com/code/contact/cloud_platform_report" } ] },
+    { "match": ["amazon"], "label": "Amazon / AWS", "dmca": false, "urls": [ { "text": "AWS abuse 举报", "url": "https://support.aws.amazon.com/#/contacts/report-abuse" } ] },
+    { "match": ["alibaba", "aliyun"], "label": "阿里云 Alibaba Cloud", "dmca": false, "urls": [ { "text": "阿里云 举报中心", "url": "https://report.alibabacloud.com/?i=1&_p_lc=1#/reportCenter/home" } ] },
+    { "match": ["itnuthosting", "nut digital"], "label": "Nut Digital / ITNuthosting", "dmca": false, "urls": [ { "text": "ITNuthosting abuse 工单", "url": "https://clients.itnuthosting.com/submitticket.php?step=2&deptid=6" } ] },
+    { "match": ["july name", "julyname", "juyu"], "label": "July Name / 聚宇", "dmca": false, "urls": [ { "text": "聚宇 举报/投诉", "url": "https://www.juyu.com/jubao_msqq.htm" } ] },
+    { "match": ["fiber grid", "fibergrid"], "label": "Fiber Grid", "dmca": false, "urls": [ { "text": "Fiber Grid 联系/投诉", "url": "https://fibergrid.co.za/contact-us/" } ] },
+    { "match": ["ctg server", "ctgserver", "myctgs"], "label": "CTG Server", "dmca": false, "urls": [ { "text": "CTG Server 工单", "url": "https://www.myctgs.com/submitticket.php?step=2&deptid=3" } ] },
+    { "match": ["egihosting", "egi hosting"], "label": "EGIHosting", "dmca": false, "urls": [ { "text": "EGIHosting 支持/投诉", "url": "https://livesupport.egihosting.com/index.php?" } ] },
+    { "match": ["gorillaservers", "gorilla servers"], "label": "GorillaServers", "dmca": false, "urls": [ { "text": "GorillaServers 工单", "url": "https://clients.gorillaservers.com/login" } ] },
+    { "match": ["digitalocean", "digital ocean"], "label": "DigitalOcean", "dmca": true, "urls": [ { "text": "DigitalOcean DMCA / abuse", "url": "https://www.digitalocean.com/company/contact/abuse#dmca" } ] },
+    { "match": ["akamai"], "label": "Akamai", "dmca": true, "urls": [ { "text": "Akamai DMCA", "url": "https://www.akamai.com/legal/akamai-dmca" } ] },
+    { "match": ["cluster logic", "sioru"], "label": "Cluster Logic / Sioru", "dmca": false, "urls": [ { "text": "Cluster Logic / IT7 联系", "url": "https://www.it7.net/contact/" } ] },
+    { "match": ["it7"], "label": "IT7 Networks", "dmca": false, "urls": [ { "text": "IT7 Networks 联系", "url": "https://www.it7.net/contact/" } ] },
+    { "match": ["bytevirt"], "label": "ByteVirt", "dmca": false, "urls": [ { "text": "ByteVirt 工单", "url": "https://bytevirt.com/clientarea.php" } ] },
+    { "match": ["linode", "akamai connected"], "label": "Akamai Connected Cloud / Linode", "dmca": true, "urls": [ { "text": "Linode / Akamai 法律/abuse", "url": "https://www.linode.com/legal-abuse/" } ] },
+    { "match": ["hetzner"], "label": "Hetzner", "dmca": true, "urls": [ { "text": "Hetzner abuse", "url": "https://abuse.hetzner.com/" } ] }
+  ]
+}
